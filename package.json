@@ -1,0 +1,14 @@
+{
+  "name": "stag-theme",
+  "displayName": "Stag",
+  "description": "A calm forest-mountain theme with neon brackets, by AntlerCode",
+  "version": "0.0.2",
+  "publisher": "antlercode",
+  "engines": { "vscode": "^1.67.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Stag Dark", "uiTheme": "vs-dark", "path": "./themes/stag-dark.json" }
+    ]
+  }
+}
