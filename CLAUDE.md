@@ -79,18 +79,11 @@ essay"), alpine rose `#E8A3B5` for variables (looked like a "brothel theme" with
 forest fern `#9DBF6A` as a second green, granite and bilberry in their old roles, heather, rowanberry
 next to alpenglow, white brackets, lavender brackets that fade, mint brackets next to greens.
 
-## Open items
-- Main-theme bracket colors were picked by Claude, not yet reviewed by Tibo.
-- Backlog: full review of the high-vis bracket colors. Cyan and electric blue sit close to the alpine
-  lake parameters (e.g. `(tine)`, `{label}`); very little hue room is left.
-- `useState<Tine[]>` is all gold (function + type share gold). Accepted for now.
-- Remaining Gruvbox-blue UI bits (e.g. info backgrounds) may need copper or neutral.
-- Later: light variants of both themes (Stag Light and its High Vis Brackets version, bone
-  background). Copper on bone is ~3.3:1, so it needs care for text.
-- Gruvbox leftovers not yet on the palette: `#C9922B` (warnings, modified files, terminal yellow),
-  `#C94A4E` (errors, deleted files, terminal red), greys `#A3A6A2` `#B9BCB8` `#E4E6E2`, link `#D08A4A`.
-- Check other languages (Go, CSS, JSON, Markdown); most testing so far was TS/TSX.
-- Icon, license (likely MIT), README screenshots, `repository` field, check the name "Stag" is free.
+## Backlog
+All open work lives in `BACKLOG.md` (imported below). When something is finished, tick it and move
+it to its Done section with the date; add new items there, never back into this file.
+
+@BACKLOG.md
 
 ## Files
 - `themes/stag-dark.json`: the main theme ("Stag Dark"), self-contained. Edit this directly.
