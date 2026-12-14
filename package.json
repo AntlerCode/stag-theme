@@ -2,8 +2,9 @@
   "name": "stag-theme",
   "displayName": "Stag",
   "description": "A calm forest-mountain theme, with an optional high-vis brackets variant, by AntlerCode",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "antlercode",
+  "icon": "images/stag-theme-logo.png",
   "engines": {
     "vscode": "^1.67.0"
   },

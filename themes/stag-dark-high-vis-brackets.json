@@ -80,7 +80,7 @@
 				"invalid.illegal"
 			],
 			"settings": {
-				"foreground": "#C94A4E"
+				"foreground": "#9E3A3E"
 			}
 		},
 		{
@@ -215,7 +215,7 @@
 		{
 			"scope": "keyword.control.less",
 			"settings": {
-				"foreground": "#C9922B"
+				"foreground": "#9E3A3E"
 			}
 		},
 		{
@@ -327,7 +327,7 @@
 		{
 			"scope": "brace",
 			"settings": {
-				"foreground": "#B9BCB8"
+				"foreground": "#9A9C98"
 			}
 		},
 		{
@@ -416,14 +416,14 @@
 			"name": "Python Function Call",
 			"scope": "meta.function-call.generic",
 			"settings": {
-				"foreground": "#6FC3C7"
+				"foreground": "#F2B43C"
 			}
 		},
 		{
 			"name": "Python Function Arguments",
 			"scope": "meta.function-call.arguments",
 			"settings": {
-				"foreground": "#B9BCB8"
+				"foreground": "#6FC3C7"
 			}
 		},
 		{
@@ -544,7 +544,7 @@
 				"storage.modifier.package.java"
 			],
 			"settings": {
-				"foreground": "#A3A6A2"
+				"foreground": "#9A9C98"
 			}
 		},
 		{
@@ -939,7 +939,7 @@
 				"source.powershell support.function.attribute.powershell"
 			],
 			"settings": {
-				"foreground": "#A3A6A2"
+				"foreground": "#9A9C98"
 			}
 		},
 		{
@@ -1253,11 +1253,11 @@
 		"input.foreground": "#D0D3CF",
 		"input.placeholderForeground": "#D0D3CF60",
 		"inputValidation.errorBorder": "#9E3A3E",
-		"inputValidation.errorBackground": "#C94A4E",
-		"inputValidation.infoBorder": "#6FC3C7",
-		"inputValidation.infoBackground": "#7F9CF580",
+		"inputValidation.errorBackground": "#2F2F32",
+		"inputValidation.infoBorder": "#9A9C98",
+		"inputValidation.infoBackground": "#2F2F32",
 		"inputValidation.warningBorder": "#F2B43C",
-		"inputValidation.warningBackground": "#C9922B",
+		"inputValidation.warningBackground": "#2F2F32",
 		"inputOption.activeBorder": "#00000000",
 		"scrollbar.shadow": "#0000006b",
 		"scrollbarSlider.activeBackground": "#B8733399",
@@ -1269,7 +1269,7 @@
 		"list.activeSelectionBackground": "#B8733333",
 		"list.activeSelectionForeground": "#B87333",
 		"list.hoverBackground": "#24242680",
-		"list.hoverForeground": "#B9BCB8",
+		"list.hoverForeground": "#D0D3CF",
 		"list.focusBackground": "#242426",
 		"list.focusForeground": "#D0D3CF",
 		"list.inactiveSelectionForeground": "#D0D3CF",
@@ -1277,7 +1277,7 @@
 		"list.dropBackground": "#242426",
 		"list.highlightForeground": "#B87333",
 		"sideBar.background": "#1A1A1B",
-		"sideBar.foreground": "#B9BCB8",
+		"sideBar.foreground": "#D0D3CF",
 		"sideBar.border": "#242426",
 		"sideBarTitle.foreground": "#D0D3CF",
 		"sideBarSectionHeader.background": "#0000",
@@ -1302,7 +1302,7 @@
 		"tab.activeBorder": "#B87333",
 		"tab.activeBorderTop": "#B87333",
 		"tab.activeBackground": "#242426",
-		"tab.activeForeground": "#E4E6E2",
+		"tab.activeForeground": "#D0D3CF",
 		"tab.inactiveForeground": "#9A9C98",
 		"tab.inactiveBackground": "#1A1A1B",
 		"tab.unfocusedActiveForeground": "#9A9C98",
@@ -1332,8 +1332,8 @@
 		"editorHoverWidget.background": "#1A1A1B",
 		"editorHoverWidget.border": "#242426",
 		"editorOverviewRuler.border": "#0000",
-		"editorOverviewRuler.findMatchForeground": "#A3A6A2",
-		"editorOverviewRuler.rangeHighlightForeground": "#A3A6A2",
+		"editorOverviewRuler.findMatchForeground": "#9A9C98",
+		"editorOverviewRuler.rangeHighlightForeground": "#9A9C98",
 		"editorOverviewRuler.selectionHighlightForeground": "#3B3B3F",
 		"editorOverviewRuler.wordHighlightForeground": "#3B3B3F",
 		"editorOverviewRuler.wordHighlightStrongForeground": "#3B3B3F",
@@ -1341,15 +1341,15 @@
 		"editorOverviewRuler.addedForeground": "#6FC3C7",
 		"editorOverviewRuler.deletedForeground": "#6FC3C7",
 		"editorOverviewRuler.errorForeground": "#9E3A3E",
-		"editorOverviewRuler.warningForeground": "#C9922B",
-		"editorOverviewRuler.infoForeground": "#FFA24A",
+		"editorOverviewRuler.warningForeground": "#F2B43C",
+		"editorOverviewRuler.infoForeground": "#9A9C98",
 		"editorGutter.background": "#0000",
 		"editorGutter.modifiedBackground": "#6FC3C7",
 		"editorGutter.addedBackground": "#D9BE8E",
 		"editorGutter.deletedBackground": "#9E3A3E",
-		"editorError.foreground": "#C94A4E",
-		"editorWarning.foreground": "#C9922B",
-		"editorInfo.foreground": "#7F9CF5",
+		"editorError.foreground": "#9E3A3E",
+		"editorWarning.foreground": "#F2B43C",
+		"editorInfo.foreground": "#9A9C98",
 		"editorIndentGuide.activeBackground1": "#3B3B3F",
 		"editorInlayHint.foreground": "#7D8A8C",
 		"editorInlayHint.background": "#24242660",
@@ -1379,23 +1379,23 @@
 		"peekViewEditorGutter.background": "#24242670",
 		"peekViewResult.background": "#24242670",
 		"peekViewResult.fileForeground": "#D0D3CF",
-		"peekViewResult.selectionBackground": "#7F9CF520",
+		"peekViewResult.selectionBackground": "#B8733333",
 		"peekViewResult.selectionForeground": "#D0D3CF",
 		"peekViewResult.lineForeground": "#D0D3CF",
 		"peekViewResult.matchHighlightBackground": "#2F2F32",
 		"peekViewTitle.background": "#24242670",
-		"peekViewTitleDescription.foreground": "#A3A6A2",
+		"peekViewTitleDescription.foreground": "#9A9C98",
 		"peekViewTitleLabel.foreground": "#D0D3CF",
-		"merge.currentHeaderBackground": "#7F9CF540",
-		"merge.currentContentBackground": "#7F9CF520",
+		"merge.currentHeaderBackground": "#B8733340",
+		"merge.currentContentBackground": "#B8733320",
 		"merge.incomingHeaderBackground": "#C9A0DC40",
 		"merge.incomingContentBackground": "#C9A0DC20",
 		"merge.border": "#0000",
-		"editorOverviewRuler.currentContentForeground": "#7F9CF5",
+		"editorOverviewRuler.currentContentForeground": "#B87333",
 		"editorOverviewRuler.incomingContentForeground": "#C9A0DC",
 		"editorOverviewRuler.commonContentForeground": "#7D8A8C",
 		"panel.border": "#242426",
-		"panelTitle.activeForeground": "#E4E6E2",
+		"panelTitle.activeForeground": "#D0D3CF",
 		"statusBar.background": "#1A1A1B",
 		"statusBar.border": "#242426",
 		"statusBar.foreground": "#D0D3CF",
@@ -1406,11 +1406,11 @@
 		"statusBar.noFolderBorder": "#0000",
 		"terminal.ansiBlack": "#242426",
 		"terminal.ansiBrightBlack": "#7D8A8C",
-		"terminal.ansiRed": "#C94A4E",
+		"terminal.ansiRed": "#9E3A3E",
 		"terminal.ansiBrightRed": "#FFA24A",
 		"terminal.ansiGreen": "#4A9E5C",
 		"terminal.ansiBrightGreen": "#4A9E5C",
-		"terminal.ansiYellow": "#C9922B",
+		"terminal.ansiYellow": "#D9BE8E",
 		"terminal.ansiBrightYellow": "#F2B43C",
 		"terminal.ansiBlue": "#7F9CF5",
 		"terminal.ansiBrightBlue": "#6FC3C7",
@@ -1426,11 +1426,11 @@
 		"titleBar.activeForeground": "#D0D3CF",
 		"titleBar.inactiveBackground": "#1A1A1B",
 		"gitDecoration.addedResourceForeground": "#4A9E5C",
-		"gitDecoration.modifiedResourceForeground": "#C9922B",
-		"gitDecoration.deletedResourceForeground": "#C94A4E",
+		"gitDecoration.modifiedResourceForeground": "#F2B43C",
+		"gitDecoration.deletedResourceForeground": "#9E3A3E",
 		"gitDecoration.renamedResourceForeground": "#C9A0DC",
-		"gitDecoration.stageModifiedResourceForeground": "#C9922B",
-		"gitDecoration.stageDeletedResourceForeground": "#C94A4E",
+		"gitDecoration.stageModifiedResourceForeground": "#F2B43C",
+		"gitDecoration.stageDeletedResourceForeground": "#9E3A3E",
 		"gitDecoration.untrackedResourceForeground": "#4A9E5C",
 		"gitDecoration.ignoredResourceForeground": "#4D4D52",
 		"gitDecoration.conflictingResourceForeground": "#C9A0DC",
@@ -1442,7 +1442,7 @@
 		"extensionButton.prominentBackground": "#B87333",
 		"extensionButton.prominentHoverBackground": "#B87333CC",
 		"textLink.foreground": "#B87333",
-		"textLink.activeForeground": "#D08A4A",
+		"textLink.activeForeground": "#B87333",
 		"debugToolBar.background": "#1A1A1B",
 		"editorGhostText.background": "#3B3B3F60",
 		"notebook.cellEditorBackground": "#242426",
@@ -1451,20 +1451,20 @@
 		"notebook.focusedEditorBorder": "#2F2F32",
 		"notebook.outputContainerBackgroundColor": "#24242660",
 		"gitlens.closedAutolinkedIssueIconColor": "#C9A0DC",
-		"gitlens.closedPullRequestIconColor": "#C94A4E",
+		"gitlens.closedPullRequestIconColor": "#9E3A3E",
 		"gitlens.decorations.branchAheadForegroundColor": "#4A9E5C",
 		"gitlens.decorations.branchBehindForegroundColor": "#FFA24A",
-		"gitlens.decorations.branchDivergedForegroundColor": "#C9922B",
-		"gitlens.decorations.branchMissingUpstreamForegroundColor": "#C94A4E",
-		"gitlens.decorations.statusMergingOrRebasingConflictForegroundColor": "#C94A4E",
-		"gitlens.decorations.statusMergingOrRebasingForegroundColor": "#C9922B",
+		"gitlens.decorations.branchDivergedForegroundColor": "#F2B43C",
+		"gitlens.decorations.branchMissingUpstreamForegroundColor": "#9E3A3E",
+		"gitlens.decorations.statusMergingOrRebasingConflictForegroundColor": "#9E3A3E",
+		"gitlens.decorations.statusMergingOrRebasingForegroundColor": "#F2B43C",
 		"gitlens.decorations.workspaceCurrentForegroundColor": "#4A9E5C",
 		"gitlens.decorations.workspaceRepoMissingForegroundColor": "#4D4D52",
 		"gitlens.decorations.workspaceRepoOpenForegroundColor": "#4A9E5C",
 		"gitlens.decorations.worktreeHasUncommittedChangesForegroundColor": "#7D8A8C",
-		"gitlens.decorations.worktreeMissingForegroundColor": "#C94A4E",
+		"gitlens.decorations.worktreeMissingForegroundColor": "#9E3A3E",
 		"gitlens.graphChangesColumnAddedColor": "#4A9E5C",
-		"gitlens.graphChangesColumnDeletedColor": "#C94A4E",
+		"gitlens.graphChangesColumnDeletedColor": "#9E3A3E",
 		"gitlens.graphLane1Color": "#6FC3C7",
 		"gitlens.graphLane2Color": "#7F9CF5",
 		"gitlens.graphLane3Color": "#FFA24A",
@@ -1472,7 +1472,7 @@
 		"gitlens.graphLane5Color": "#F2B43C",
 		"gitlens.graphLane6Color": "#C9A0DC",
 		"gitlens.graphLane7Color": "#F2B43C",
-		"gitlens.graphLane8Color": "#C9922B",
+		"gitlens.graphLane8Color": "#6FC3C7",
 		"gitlens.graphLane9Color": "#D9BE8E",
 		"gitlens.graphLane10Color": "#4A9E5C",
 		"gitlens.graphMinimapMarkerHeadColor": "#4A9E5C",
@@ -1484,7 +1484,7 @@
 		"gitlens.graphMinimapMarkerTagsColor": "#4D4D52",
 		"gitlens.graphMinimapMarkerUpstreamColor": "#C9A0DC",
 		"gitlens.graphScrollMarkerHeadColor": "#D9BE8E",
-		"gitlens.graphScrollMarkerHighlightsColor": "#C9922B",
+		"gitlens.graphScrollMarkerHighlightsColor": "#FFA24A",
 		"gitlens.graphScrollMarkerLocalBranchesColor": "#6FC3C7",
 		"gitlens.graphScrollMarkerPullRequestsColor": "#9E3A3E",
 		"gitlens.graphScrollMarkerRemoteBranchesColor": "#7F9CF5",
@@ -1493,15 +1493,15 @@
 		"gitlens.graphScrollMarkerUpstreamColor": "#F2B43C",
 		"gitlens.gutterBackgroundColor": "#242426",
 		"gitlens.gutterForegroundColor": "#D0D3CF",
-		"gitlens.gutterUncommittedForegroundColor": "#7F9CF5",
+		"gitlens.gutterUncommittedForegroundColor": "#9A9C98",
 		"gitlens.launchpadIndicatorAttentionColor": "#F2B43C",
-		"gitlens.launchpadIndicatorAttentionHoverColor": "#C9922B",
+		"gitlens.launchpadIndicatorAttentionHoverColor": "#FFA24A",
 		"gitlens.launchpadIndicatorBlockedColor": "#9E3A3E",
-		"gitlens.launchpadIndicatorBlockedHoverColor": "#C94A4E",
+		"gitlens.launchpadIndicatorBlockedHoverColor": "#9E3A3E",
 		"gitlens.launchpadIndicatorMergeableColor": "#D9BE8E",
 		"gitlens.launchpadIndicatorMergeableHoverColor": "#4A9E5C",
 		"gitlens.lineHighlightBackgroundColor": "#242426",
-		"gitlens.lineHighlightOverviewRulerColor": "#7F9CF5",
+		"gitlens.lineHighlightOverviewRulerColor": "#B87333",
 		"gitlens.mergedPullRequestIconColor": "#C9A0DC",
 		"gitlens.openAutolinkedIssueIconColor": "#4A9E5C",
 		"gitlens.openPullRequestIconColor": "#4A9E5C",
