@@ -662,7 +662,7 @@
 			"scope": "heading.5.markdown entity.name.section.markdown",
 			"settings": {
 				"fontStyle": "bold",
-				"foreground": "#6FC3C7"
+				"foreground": "#4A9E5C"
 			}
 		},
 		{
@@ -705,7 +705,7 @@
 		{
 			"scope": "markup.punctuation.list.beginning",
 			"settings": {
-				"foreground": "#6FC3C7"
+				"foreground": "#9A9C98"
 			}
 		},
 		{
@@ -714,13 +714,13 @@
 				"markup.fenced_code.block"
 			],
 			"settings": {
-				"foreground": "#F2B43C"
+				"foreground": "#D9BE8E"
 			}
 		},
 		{
 			"scope": "string.quoted.double.json",
 			"settings": {
-				"foreground": "#6FC3C7"
+				"foreground": "#D9BE8E"
 			}
 		},
 		{
@@ -1319,9 +1319,9 @@
 		"editor.selectionHighlightBackground": "#B8733326",
 		"editor.hoverHighlightBackground": "#B8733326",
 		"editorLink.activeForeground": "#B87333",
-		"editor.findMatchBackground": "#6FC3C770",
+		"editor.findMatchBackground": "#B8733399",
 		"editor.findMatchHighlightBackground": "#9E3A3E30",
-		"editor.findRangeHighlightBackground": "#6FC3C770",
+		"editor.findRangeHighlightBackground": "#B8733326",
 		"editor.lineHighlightBackground": "#24242660",
 		"editor.lineHighlightBorder": "#0000",
 		"editorWhitespace.foreground": "#9A9C9820",
@@ -1338,14 +1338,14 @@
 		"editorOverviewRuler.wordHighlightForeground": "#3B3B3F",
 		"editorOverviewRuler.wordHighlightStrongForeground": "#3B3B3F",
 		"editorOverviewRuler.modifiedForeground": "#6FC3C7",
-		"editorOverviewRuler.addedForeground": "#6FC3C7",
-		"editorOverviewRuler.deletedForeground": "#6FC3C7",
+		"editorOverviewRuler.addedForeground": "#4A9E5C",
+		"editorOverviewRuler.deletedForeground": "#9E3A3E",
 		"editorOverviewRuler.errorForeground": "#9E3A3E",
 		"editorOverviewRuler.warningForeground": "#F2B43C",
 		"editorOverviewRuler.infoForeground": "#9A9C98",
 		"editorGutter.background": "#0000",
 		"editorGutter.modifiedBackground": "#6FC3C7",
-		"editorGutter.addedBackground": "#D9BE8E",
+		"editorGutter.addedBackground": "#4A9E5C",
 		"editorGutter.deletedBackground": "#9E3A3E",
 		"editorError.foreground": "#9E3A3E",
 		"editorWarning.foreground": "#F2B43C",
@@ -1428,7 +1428,7 @@
 		"gitDecoration.addedResourceForeground": "#4A9E5C",
 		"gitDecoration.modifiedResourceForeground": "#F2B43C",
 		"gitDecoration.deletedResourceForeground": "#9E3A3E",
-		"gitDecoration.renamedResourceForeground": "#C9A0DC",
+		"gitDecoration.renamedResourceForeground": "#9A9C98",
 		"gitDecoration.stageModifiedResourceForeground": "#F2B43C",
 		"gitDecoration.stageDeletedResourceForeground": "#9E3A3E",
 		"gitDecoration.untrackedResourceForeground": "#4A9E5C",

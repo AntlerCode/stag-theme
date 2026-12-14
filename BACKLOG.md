@@ -9,10 +9,10 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - [x] Put the Gruvbox leftovers on the palette:
   - [x] `#C9922B`: warnings, modified files in Explorer, terminal yellow (fish quoted text)
   - [x] `#C94A4E`: errors, deleted files, terminal red
-  - [ ] Greys `#A3A6A2`, `#B9BCB8`, `#E4E6E2` and link color `#D08A4A`
-  - [ ] Remaining Gruvbox-blue UI bits (e.g. info backgrounds): copper or neutral
-- [ ] Explorer git colors: new and staged files are both pine; conflicts and renames are both thistle.
-- [ ] Check other languages: Go, CSS, JSON, Markdown (most testing so far was TS/TSX).
+  - [x] Greys `#A3A6A2`, `#B9BCB8`, `#E4E6E2` and link color `#D08A4A`
+  - [x] Remaining Gruvbox-blue UI bits (e.g. info backgrounds): copper or neutral
+- [x] Explorer git colors: new and staged files are both pine; conflicts and renames are both thistle.
+- [ ] Quick look at a Go and a CSS file (both have their own Stag rules, but haven't been checked by eye).
 
 ## Backlog
 - [ ] Full review of the High Vis Brackets colors. Cyan and electric blue sit close to the alpine
@@ -39,6 +39,8 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
 
 ## Done
+- [x] 2026-12-14: JSON text values are sandstone. Markdown titles by level: ember, ember, larch gold,
+      sandstone, deep pine, cloudberry (no blue, it was too bold). Inline code is sandstone.
 - [x] 2026-12-14: Extension icon (`images/stag-theme-logo.png`), set in `package.json`.
 - [x] 2026-12-09: Activity bar: copper selected icon, trail stone others, bone on hover, no backgrounds.
 - [x] 2026-12-09: Toggles (Match Case etc.) show "on" as a copper icon, no box.
