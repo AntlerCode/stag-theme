@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+- Stag for Neovim: all four versions, as the `AntlerCode/stag.nvim` plugin.
+- A Stag prompt for Starship (fish, bash, zsh, PowerShell). See the `extras` folder on GitHub.
+- The terminal guide has copy-paste download commands for the fish theme and the Starship prompt.
+
 ## 0.1.1
 - Stag Dark for your terminal: Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, Ptyxis and
   iTerm2, plus a theme for the fish shell. See the `extras` folder on GitHub.
