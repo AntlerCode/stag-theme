@@ -7,10 +7,9 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - [ ] Wait for the iTerm2-Color-Schemes pull request to be merged:
       https://github.com/mbadolato/iTerm2-Color-Schemes/pull/953 . Then add "or pick Stag Dark from
       the built-in list" for Ghostty and WezTerm to `extras/README.md`.
-- [ ] Neovim: `AntlerCode/stag.nvim` with all four versions (stag, stag-high-vis, stag-light,
-      stag-light-high-vis), Treesitter + LSP + rainbow-delimiters, generated from the same build.
-
-## Backlog
+- [ ] Neovim: built in `extras/nvim/` (all four versions; Lua syntax and palettes checked), but not
+      yet opened in a real Neovim. Test it, then create `AntlerCode/stag.nvim` from `extras/nvim/`
+      and link it from the main README.
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if
       the guide default ever changes from `"active"` to `true`.
 - [ ] `useState<Tine[]>` is all gold (function and type share gold). Accepted for now.

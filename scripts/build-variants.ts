@@ -4,6 +4,8 @@
 //   Stag Light High Vis Brackets  = Stag Light with the high-vis bracket colors
 // Run after every change to stag-dark.json:  bun run build
 
+import { lightBackgrounds, lightSyntax } from "./palette";
+
 const SOURCE = "themes/stag-dark.json";
 
 // High Vis: the main theme's three bracket colors (orange, purple, green), repeated from level 4
@@ -14,15 +16,6 @@ const green = "#00FF6A";
 const highVisLevels = [orange, purple, green];
 const highVisUnexpected = "#FF3B3B";
 
-// Light: background colors only. Shadow becomes bone; the greys derived from shadow become
-// bone-tinted steps. Only keys that are backgrounds change; any transparency is kept.
-const lightBackgrounds: Record<string, string> = {
-	"1A1A1B": "FAF7F2", // shadow -> bone
-	"242426": "F0ECE4",
-	"2F2F32": "E6E1D8",
-	"3B3B3F": "D9D3C8",
-	"4D4D52": "C7C0B3",
-};
 
 // Light: everything is WCAG AA on bone. Text is at least 4.5:1, measured on the line highlight
 // (#F6F3ED) so it also holds on the current line; icons, cursor and borders at least 3:1.
@@ -37,21 +30,6 @@ const lightForegrounds: Record<string, string> = {
 	FAF7F2: "1A1A1B", // activity bar icon on hover: bone in dark, shadow in light
 };
 
-// Syntax colors, swapped everywhere in the file (code, Explorer git colors, terminal, brackets...).
-// Darkened to 4.6:1. Gold, orange and sand are moved apart by hue, because at this darkness they
-// would all turn the same brown. Ember (6.1:1) and copper stay as they are.
-const lightSyntax: Record<string, string> = {
-	F2B43C: "7F6D00", // gold -> olive gold
-	FFA24A: "BA4C00", // orange -> burnt orange
-	D9BE8E: "7F6A52", // sand -> taupe
-	"6FC3C7": "1C797D", // teal
-	C9A0DC: "865F97", // purple
-	"4A9E5C": "267D3D", // green
-	"7F9CF5": "5069BE", // blue
-	"9A9C98": "6E6E6B", // punctuation grey (neutral, so string quotes don't blend into sand)
-	"7D8A8C": "5A7180", // comments (cooler than punctuation)
-	D0D3CF: "2F2F32", // unscoped text
-};
 
 // Copper is only 3.5:1 on bone: fine for icons and borders, too faint for text, and copper itself is
 // never adjusted. So where dark uses copper as text, light uses shadow.
