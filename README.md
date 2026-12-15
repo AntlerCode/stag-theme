@@ -99,7 +99,8 @@ Markdown. The terminal colors are matched too, so `git status` and `npm audit` f
 ## Stag in your terminal
 
 Want the same colors outside VS Code? Stag Dark is available for Ghostty, Kitty, Alacritty, WezTerm,
-Windows Terminal, Ptyxis and iTerm2. Grab the file for your terminal from the
+Windows Terminal, Ptyxis and iTerm2, plus a theme for the fish shell that colors your commands as
+you type. Grab the file you need from the
 [`extras` folder](https://github.com/AntlerCode/stag-theme/tree/main/extras) and follow the
 two-step guide there.
 

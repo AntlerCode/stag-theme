@@ -1,0 +1,34 @@
+# name: Stag Dark
+# url: https://github.com/AntlerCode/stag-theme
+# Part of Stag Theme by AntlerCode. Generated from themes/stag-dark.json, do not edit by hand.
+
+# preferred_background: 1A1A1B
+fish_color_normal D0D3CF
+fish_color_command 9E3A3E
+fish_color_keyword 9E3A3E
+fish_color_param F2B43C
+fish_color_option F2B43C
+fish_color_quote D9BE8E
+fish_color_operator 6FC3C7
+fish_color_escape 7F9CF5
+fish_color_redirection 9A9C98
+fish_color_end 9A9C98
+fish_color_comment 7D8A8C --italics
+fish_color_autosuggestion 7D8A8C
+fish_color_error FF3B3B
+fish_color_valid_path --underline
+fish_color_cancel -r
+fish_color_cwd 4A9E5C
+fish_color_cwd_root 9E3A3E
+fish_color_user 4A9E5C
+fish_color_host --reset
+fish_color_host_remote FFA24A
+fish_color_status 9E3A3E
+fish_color_history_current B87333 --bold
+fish_color_search_match --background=513923 --bold
+fish_color_selection --background=513923
+fish_pager_color_completion D0D3CF
+fish_pager_color_description 7D8A8C --italics
+fish_pager_color_prefix B87333 --bold
+fish_pager_color_progress 1A1A1B --background=B87333
+fish_pager_color_selected_background --background=513923

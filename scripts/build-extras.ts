@@ -184,6 +184,60 @@ selection: '${t.selection}'
 selection_text: '${t.selectionText}'
 `;
 
+// fish shell theme: colors what you type, with the same roles as in code. Hex values, so it looks the
+// same in every truecolor terminal. Dark only.
+const role = {
+	text: t.foreground,
+	ember: hex("terminal.ansiRed"), // commands and keywords: red, like keywords in code
+	gold: hex("terminal.ansiCyan"), // arguments and flags (same gold as cyan in the terminal palette)
+	sand: hex("terminal.ansiYellow"), // quoted text, like strings
+	teal: hex("terminal.ansiBrightBlue"), // variables and expansions
+	blue: hex("terminal.ansiBlue"), // escapes like \n
+	green: hex("terminal.ansiGreen"), // current directory, user
+	orange: hex("terminal.ansiBrightRed"), // remote host
+	grey: hex("terminal.ansiWhite"), // pipes, ;, redirections
+	comment: hex("terminal.ansiBrightBlack"), // comments, autosuggestions
+	copper: t.cursor, // "you are here": search match, current history item, completion prefix
+	selection: t.selection,
+	unknownCommand: "#FF3B3B", // the High Vis unexpected-bracket red: a typo stands out from quiet ember
+};
+const f = (color: string) => color.slice(1);
+files["fish/stag-dark.theme"] = `# name: Stag Dark
+# url: https://github.com/AntlerCode/stag-theme
+# Part of Stag Theme by AntlerCode. Generated from themes/stag-dark.json, do not edit by hand.
+
+# preferred_background: ${f(t.background)}
+fish_color_normal ${f(role.text)}
+fish_color_command ${f(role.ember)}
+fish_color_keyword ${f(role.ember)}
+fish_color_param ${f(role.gold)}
+fish_color_option ${f(role.gold)}
+fish_color_quote ${f(role.sand)}
+fish_color_operator ${f(role.teal)}
+fish_color_escape ${f(role.blue)}
+fish_color_redirection ${f(role.grey)}
+fish_color_end ${f(role.grey)}
+fish_color_comment ${f(role.comment)} --italics
+fish_color_autosuggestion ${f(role.comment)}
+fish_color_error ${f(role.unknownCommand)}
+fish_color_valid_path --underline
+fish_color_cancel -r
+fish_color_cwd ${f(role.green)}
+fish_color_cwd_root ${f(role.ember)}
+fish_color_user ${f(role.green)}
+fish_color_host --reset
+fish_color_host_remote ${f(role.orange)}
+fish_color_status ${f(role.ember)}
+fish_color_history_current ${f(role.copper)} --bold
+fish_color_search_match --background=${f(role.selection)} --bold
+fish_color_selection --background=${f(role.selection)}
+fish_pager_color_completion ${f(role.text)}
+fish_pager_color_description ${f(role.comment)} --italics
+fish_pager_color_prefix ${f(role.copper)} --bold
+fish_pager_color_progress ${f(t.background)} --background=${f(role.copper)}
+fish_pager_color_selected_background --background=${f(role.selection)}
+`;
+
 for (const [path, text] of Object.entries(files)) {
 	await Bun.write(`extras/${path}`, text);
 	console.log(`Wrote extras/${path}`);

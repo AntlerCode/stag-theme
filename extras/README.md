@@ -50,6 +50,15 @@ This also covers WSL: its shells run inside Windows Terminal.
 1. Double-click `iterm2/Stag Dark.itermcolors` to import it.
 2. In **Settings → Profiles → Colors**, pick **Stag Dark** under **Color Presets**.
 
+## fish shell
+
+A terminal theme colors what programs print; this one colors what you type in fish, with the same
+roles as in code: commands red, arguments gold, quoted text sand, variables teal, comments grey. A
+command that doesn't exist turns bright red, so typos stand out. Needs fish 3.4 or newer.
+
+1. Copy `fish/stag-dark.theme` to `~/.config/fish/themes/stag-dark.theme`.
+2. Try it with `fish_config theme choose stag-dark`. To keep it, run `fish_config theme save stag-dark`.
+
 ## A note on what a terminal theme does
 
 A terminal theme sets the terminal's background, text, cursor, selection and its 16 ANSI colors.
