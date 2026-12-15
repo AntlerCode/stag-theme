@@ -1,0 +1,18 @@
+# Stag Dark, part of Stag Theme by AntlerCode (https://github.com/AntlerCode/stag-theme)
+# Generated from themes/stag-dark.json, do not edit by hand.
+
+[colors]
+background = "#1A1A1B"
+foreground = "#D0D3CF"
+cursor_bg = "#B87333"
+cursor_border = "#B87333"
+cursor_fg = "#1A1A1B"
+selection_bg = "#513923"
+selection_fg = "#D0D3CF"
+ansi = ["#242426", "#9E3A3E", "#4A9E5C", "#D9BE8E", "#7F9CF5", "#C9A0DC", "#F2B43C", "#9A9C98"]
+brights = ["#7D8A8C", "#FFA24A", "#4A9E5C", "#F2B43C", "#6FC3C7", "#9E3A3E", "#F2B43C", "#D0D3CF"]
+
+[metadata]
+name = "Stag Dark"
+author = "AntlerCode"
+origin_url = "https://github.com/AntlerCode/stag-theme"

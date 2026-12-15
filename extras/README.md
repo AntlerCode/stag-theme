@@ -1,0 +1,58 @@
+# Stag Dark for your terminal
+
+The same colors as the terminal inside VS Code with Stag Dark, for the terminal you use outside it.
+Download the file for your terminal from this folder, then follow its steps below.
+
+These files are generated from `themes/stag-dark.json`. If you want to change a color, change it
+there and run `bun run build`.
+
+## Ghostty
+
+1. Copy `ghostty/stag-dark` to `~/.config/ghostty/themes/stag-dark`.
+2. Add `theme = stag-dark` to `~/.config/ghostty/config`.
+
+## Kitty
+
+1. Copy `kitty/stag-dark.conf` to `~/.config/kitty/themes/stag-dark.conf`.
+2. Run `kitten themes --reload-in=all stag-dark`, or add `include themes/stag-dark.conf` to
+   `~/.config/kitty/kitty.conf`.
+
+## Alacritty
+
+1. Copy `alacritty/stag-dark.toml` to `~/.config/alacritty/themes/stag-dark.toml`.
+2. Add this to `~/.config/alacritty/alacritty.toml`:
+   ```toml
+   [general]
+   import = ["~/.config/alacritty/themes/stag-dark.toml"]
+   ```
+
+## WezTerm
+
+1. Copy `wezterm/stag-dark.toml` to `~/.config/wezterm/colors/stag-dark.toml`.
+2. Add `config.color_scheme = "Stag Dark"` to your `wezterm.lua`.
+
+## Windows Terminal
+
+1. Open Windows Terminal, press `Ctrl+,` and click **Open JSON file** (bottom left).
+2. Paste the contents of `windows-terminal/stag-dark.json` into the `"schemes": [ ... ]` list.
+3. Under **Profiles → Defaults → Appearance**, pick **Stag Dark** as the color scheme.
+
+This also covers WSL: its shells run inside Windows Terminal.
+
+## Ptyxis (Fedora's terminal)
+
+1. Run `ptyxis --import-palette stag-dark.palette` in the folder where you downloaded it.
+2. Open **Preferences → Profiles → your profile** and pick **Stag Dark** as the palette (click
+   **Show All Palettes** if it isn't listed).
+
+## iTerm2 (macOS)
+
+1. Double-click `iterm2/Stag Dark.itermcolors` to import it.
+2. In **Settings → Profiles → Colors**, pick **Stag Dark** under **Color Presets**.
+
+## A note on what a terminal theme does
+
+A terminal theme sets the terminal's background, text, cursor, selection and its 16 ANSI colors.
+Programs then use those 16 colors, so `git status`, `ls` and your prompt all fit Stag. It doesn't
+add syntax highlighting: `cat file.ts` stays plain. Highlighting in the terminal comes from the
+program itself, like Neovim or `bat`.

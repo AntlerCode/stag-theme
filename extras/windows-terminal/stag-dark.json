@@ -1,0 +1,23 @@
+{
+  "name": "Stag Dark",
+  "background": "#1A1A1B",
+  "foreground": "#D0D3CF",
+  "cursorColor": "#B87333",
+  "selectionBackground": "#513923",
+  "black": "#242426",
+  "brightBlack": "#7D8A8C",
+  "red": "#9E3A3E",
+  "brightRed": "#FFA24A",
+  "green": "#4A9E5C",
+  "brightGreen": "#4A9E5C",
+  "yellow": "#D9BE8E",
+  "brightYellow": "#F2B43C",
+  "blue": "#7F9CF5",
+  "brightBlue": "#6FC3C7",
+  "purple": "#C9A0DC",
+  "brightPurple": "#9E3A3E",
+  "cyan": "#F2B43C",
+  "brightCyan": "#F2B43C",
+  "white": "#9A9C98",
+  "brightWhite": "#D0D3CF"
+}

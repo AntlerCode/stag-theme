@@ -17,7 +17,7 @@
     "Themes"
   ],
   "scripts": {
-    "build": "bun scripts/build-variants.ts",
+    "build": "bun scripts/build-variants.ts && bun scripts/build-extras.ts",
     "vscode:prepublish": "bun scripts/build-variants.ts"
   },
   "contributes": {
