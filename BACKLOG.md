@@ -7,9 +7,6 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - [ ] Wait for the iTerm2-Color-Schemes pull request to be merged:
       https://github.com/mbadolato/iTerm2-Color-Schemes/pull/953 . Then add "or pick Stag Dark from
       the built-in list" for Ghostty and WezTerm to `extras/README.md`.
-- [ ] Neovim: built in `extras/nvim/` (all four versions; Lua syntax and palettes checked), but not
-      yet opened in a real Neovim. Test it, then create `AntlerCode/stag.nvim` from `extras/nvim/`
-      and link it from the main README.
 
 ## Backlog
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if
@@ -33,6 +30,8 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
 
 ## Done
+- [x] 2026-12-15: Neovim: `AntlerCode/stag.nvim` published (all four versions, generated into
+      `extras/nvim/` by `scripts/build-nvim.ts`), tested in Neovim 0.13, linked from the README.
 - [x] 2026-12-15: Published on the VS Code Marketplace (publisher `antlercode`); releases now go out
       through `.github/workflows/release.yml` on version tags (0.1.1 was the first).
 - [x] 2026-12-15: fish theme `extras/fish/stag-dark.theme` (commands ember, arguments gold, quotes sand,
