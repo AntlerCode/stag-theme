@@ -8,6 +8,14 @@ The single list of everything still to do. Tick a box when it's done, and move f
       https://github.com/mbadolato/iTerm2-Color-Schemes/pull/953 . Then add "or pick Stag Dark from
       the built-in list" for Ghostty and WezTerm to `extras/README.md`.
 
+## Road to 1.0.0
+Once everything here is done, release 1.0.0.
+- [ ] Check the main languages by hand in Stag Dark, the same way TS/TSX, Go and CSS were checked
+      (every token next to its neighbours, Gruvbox's mapping as reference): SQL, Go (again, beyond
+      what's done), Rust, Java, HTML, Python, C#, PHP, shell scripts (bash), YAML, TOML, Dockerfile.
+- [ ] JetBrains IDEs (GoLand, WebStorm, IntelliJ...): Stag as a JetBrains theme plugin.
+- [ ] GNOME Terminal: Stag Dark profile colors, plus install steps in `extras/README.md`.
+
 ## Backlog
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if
       the guide default ever changes from `"active"` to `true`.
