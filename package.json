@@ -4,6 +4,11 @@
   "description": "A calm forest-mountain theme, with an optional high-vis brackets variant, by AntlerCode",
   "version": "0.0.4",
   "publisher": "antlercode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AntlerCode/stag-theme.git"
+  },
   "icon": "images/stag-theme-logo.png",
   "engines": {
     "vscode": "^1.67.0"

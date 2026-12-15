@@ -1,5 +1,92 @@
 # Stag Theme
 
-A calm forest-mountain color theme for VS Code, with an optional high-vis brackets variant, by AntlerCode.
+**A calm, earthy dark theme for VS Code, with brackets you can actually follow.**
 
-Built with the [Gruvbox theme generator](https://github.com/jdinhify/vscode-theme-gruvbox) (MIT). See LICENSE-gruvbox-generator.
+Stag feels like a walk through a forested mountain range: warm golds, soft purples, deep pine and
+sandstone on a near-black background. Keywords stay quiet, so the parts of your code that carry
+meaning get the color. Brackets come in three clear colors, so you can see at a glance where every
+block opens and closes, even five levels deep in JSX.
+
+![Stag Dark with a React component open](images/Default-dark-tsx.png)
+
+## Why Stag
+
+- **Easy on the eyes for long sessions.** Stag is built on the calm, earthy feel of Gruvbox. No
+  harsh blues, no clashing colors right next to each other.
+- **Quiet keywords, loud meaning.** `import`, `const` and `return` are a muted ember red that sits
+  back. Functions are gold, variables teal, values orange, so what your code *does* stands out.
+- **Brackets in three colors.** Orange, purple, green, then the same again. Neighbouring levels never
+  share a color, so `))}` is three different brackets you can tell apart.
+- **A guide line for the block you're in.** Click inside any bracket and a line in that bracket's
+  color shows where the block starts and ends. Stag turns this on for you.
+- **One accent for "you are here".** The cursor, the active tab, the current line number, search
+  results and buttons are all aged copper. Everything else in the interface stays neutral.
+
+## Two versions: pick your bracket volume
+
+Stag comes in two versions. The code colors are identical; only the brackets change.
+
+### Stag Dark
+
+The brackets use the same calm orange, purple and green as the rest of the theme. They're easy to
+tell apart, but they blend into the code. Pick this one if you want everything to feel quiet and in
+balance.
+
+![Brackets in Stag Dark](images/brackets-stag-dark.png)
+
+### Stag Dark High Vis Brackets
+
+The same three colors, turned all the way up: bright orange, vivid violet and signal green. Every
+bracket jumps off the screen, while the rest of the code stays exactly as calm as in Stag Dark. Pick
+this one if you work in deeply nested code (React, config files, long function chains), or if you
+just want to find the matching bracket without searching.
+
+![Brackets in Stag Dark High Vis Brackets](images/brackets-high-vis.png)
+
+Look at line 23, `))}`: in Stag Dark the three closing brackets are soft orange, green and purple; in
+High Vis Brackets they're bright enough to spot from across the room. A bracket without a partner is
+always shown in red, in both versions.
+
+## Install
+
+1. Open the Extensions view in VS Code (`Ctrl+Shift+X`, or `Cmd+Shift+X` on Mac).
+2. Search for **Stag Theme** and click **Install**.
+3. Press `Ctrl+K` then `Ctrl+T` (`Cmd+K` then `Cmd+T` on Mac) and pick **Stag Dark** or
+   **Stag Dark High Vis Brackets**.
+
+Using VSCodium, Cursor or another editor based on VS Code? Stag is also on
+[Open VSX](https://open-vsx.org/).
+
+You can switch between the two versions at any time with the same shortcut. Try both on your own
+code; you'll know within a minute which one you like.
+
+## What the colors mean
+
+Once you know the colors, you can read code at a glance:
+
+- **Gold**: functions, methods, types and classes (`useState`, `TrailCard`, `Tine`), and JSX
+  attributes like `className`
+- **Teal**: variables and parameters (`tines`, `open`)
+- **Purple**: properties and object keys (`tine.label`, `title:`)
+- **Orange**: values like numbers, `true`, `false` and `null`
+- **Green**: JSX and HTML tags (`<section>`, `<li>`), and CSS `:hover` and `::before`
+- **Sand**: strings
+- **Ember red**: keywords (`import`, `const`, `if`, `return`)
+- **Blue**: kept for rare things, like regular expressions and `\n`, so it means something when you
+  see it
+- **Grey**: punctuation, and comments in italic
+
+The theme is tuned for TypeScript, JavaScript and React, with its own touches for Go, CSS, JSON and
+Markdown. The terminal colors are matched too, so `git status` and `npm audit` fit right in.
+
+## Tips
+
+- **Turn the bracket guide line off:** set `editor.guides.bracketPairs` to `false` in your settings.
+- **No bracket colors at all?** Bracket colors are on by default in VS Code. If you turned them off
+  at some point, set `editor.bracketPairColorization.enabled` back to `true`.
+
+## Credits
+
+Made by AntlerCode. Originally based on the
+[Gruvbox theme](https://github.com/jdinhify/vscode-theme-gruvbox) (MIT), see
+`LICENSE-gruvbox-generator`.

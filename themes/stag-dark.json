@@ -1223,6 +1223,24 @@
 			}
 		},
 		{
+			"name": "Stag: plain words in CSS values are values",
+			"scope": [
+				"source.css meta.property-value.css",
+				"source.scss meta.property-value.scss",
+				"source.less meta.property-value.less"
+			],
+			"settings": {
+				"foreground": "#FFA24A"
+			}
+		},
+		{
+			"name": "Stag: the # belongs to its hex color",
+			"scope": "constant.other.color.rgb-value.hex.css punctuation.definition.constant.css",
+			"settings": {
+				"foreground": "#FFA24A"
+			}
+		},
+		{
 			"name": "Stag: comments",
 			"scope": [
 				"comment",
@@ -1357,8 +1375,8 @@
 		"editorBracketHighlight.foreground2": "#C9A0DC",
 		"editorBracketHighlight.foreground3": "#4A9E5C",
 		"editorBracketHighlight.foreground4": "#FFA24A",
-		"editorBracketHighlight.foreground5": "#7F9CF5",
-		"editorBracketHighlight.foreground6": "#C9A0DC",
+		"editorBracketHighlight.foreground5": "#C9A0DC",
+		"editorBracketHighlight.foreground6": "#4A9E5C",
 		"editorBracketHighlight.unexpectedBracket.foreground": "#9E3A3E",
 		"editorStickyScroll.shadow": "#2F2F3299",
 		"editorStickyScrollHover.background": "#24242660",
@@ -1516,8 +1534,8 @@
 		"editorBracketPairGuide.activeBackground2": "#C9A0DC",
 		"editorBracketPairGuide.activeBackground3": "#4A9E5C",
 		"editorBracketPairGuide.activeBackground4": "#FFA24A",
-		"editorBracketPairGuide.activeBackground5": "#7F9CF5",
-		"editorBracketPairGuide.activeBackground6": "#C9A0DC",
+		"editorBracketPairGuide.activeBackground5": "#C9A0DC",
+		"editorBracketPairGuide.activeBackground6": "#4A9E5C",
 		"contrastActiveBorder": "#0000",
 		"activityBar.activeBorder": "#B87333",
 		"activityBar.activeFocusBorder": "#B87333",

@@ -2,3 +2,6 @@
 scripts/**
 CLAUDE.md
 BACKLOG.md
+samples/**
+images/**
+!images/stag-theme-logo.png

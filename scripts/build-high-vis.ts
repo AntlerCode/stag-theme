@@ -6,8 +6,12 @@ const SOURCE = "themes/stag-dark.json";
 const TARGET = "themes/stag-dark-high-vis-brackets.json";
 const NAME = "Stag Dark High Vis Brackets";
 
-// Bracket colors by nesting level 1-6.
-const levels = ["#FF3DCB", "#B8FF5C", "#3EE8FF", "#FF3DCB", "#4D8DFF", "#B8FF5C"];
+// Bracket colors by nesting level 1-6: the main theme's three colors (orange, purple, green),
+// repeated from level 4 like VS Code's own themes, pushed to the most vivid version of each hue.
+const orange = "#FF8A00";
+const purple = "#E066FF";
+const green = "#00FF6A";
+const levels = [orange, purple, green, orange, purple, green];
 const unexpected = "#FF3B3B";
 
 const overrides: Record<string, string> = {

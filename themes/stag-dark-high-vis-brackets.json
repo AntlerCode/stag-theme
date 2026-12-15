@@ -1223,6 +1223,24 @@
 			}
 		},
 		{
+			"name": "Stag: plain words in CSS values are values",
+			"scope": [
+				"source.css meta.property-value.css",
+				"source.scss meta.property-value.scss",
+				"source.less meta.property-value.less"
+			],
+			"settings": {
+				"foreground": "#FFA24A"
+			}
+		},
+		{
+			"name": "Stag: the # belongs to its hex color",
+			"scope": "constant.other.color.rgb-value.hex.css punctuation.definition.constant.css",
+			"settings": {
+				"foreground": "#FFA24A"
+			}
+		},
+		{
 			"name": "Stag: comments",
 			"scope": [
 				"comment",
@@ -1353,12 +1371,12 @@
 		"editorIndentGuide.activeBackground1": "#3B3B3F",
 		"editorInlayHint.foreground": "#7D8A8C",
 		"editorInlayHint.background": "#24242660",
-		"editorBracketHighlight.foreground1": "#FF3DCB",
-		"editorBracketHighlight.foreground2": "#B8FF5C",
-		"editorBracketHighlight.foreground3": "#3EE8FF",
-		"editorBracketHighlight.foreground4": "#FF3DCB",
-		"editorBracketHighlight.foreground5": "#4D8DFF",
-		"editorBracketHighlight.foreground6": "#B8FF5C",
+		"editorBracketHighlight.foreground1": "#FF8A00",
+		"editorBracketHighlight.foreground2": "#E066FF",
+		"editorBracketHighlight.foreground3": "#00FF6A",
+		"editorBracketHighlight.foreground4": "#FF8A00",
+		"editorBracketHighlight.foreground5": "#E066FF",
+		"editorBracketHighlight.foreground6": "#00FF6A",
 		"editorBracketHighlight.unexpectedBracket.foreground": "#FF3B3B",
 		"editorStickyScroll.shadow": "#2F2F3299",
 		"editorStickyScrollHover.background": "#24242660",
@@ -1512,12 +1530,12 @@
 		"gitlens.unpulledChangesIconColor": "#9E3A3E",
 		"editor.wordHighlightBackground": "#B8733326",
 		"editor.wordHighlightStrongBackground": "#B8733333",
-		"editorBracketPairGuide.activeBackground1": "#FF3DCB",
-		"editorBracketPairGuide.activeBackground2": "#B8FF5C",
-		"editorBracketPairGuide.activeBackground3": "#3EE8FF",
-		"editorBracketPairGuide.activeBackground4": "#FF3DCB",
-		"editorBracketPairGuide.activeBackground5": "#4D8DFF",
-		"editorBracketPairGuide.activeBackground6": "#B8FF5C",
+		"editorBracketPairGuide.activeBackground1": "#FF8A00",
+		"editorBracketPairGuide.activeBackground2": "#E066FF",
+		"editorBracketPairGuide.activeBackground3": "#00FF6A",
+		"editorBracketPairGuide.activeBackground4": "#FF8A00",
+		"editorBracketPairGuide.activeBackground5": "#E066FF",
+		"editorBracketPairGuide.activeBackground6": "#00FF6A",
 		"contrastActiveBorder": "#0000",
 		"activityBar.activeBorder": "#B87333",
 		"activityBar.activeFocusBorder": "#B87333",
