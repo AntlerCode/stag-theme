@@ -1,0 +1,187 @@
+# Template for extras/starship/stag-dark.toml. scripts/build-extras.ts replaces {{palette}} with the
+# Stag Dark colors from themes/stag-dark.json. Based on Starship's Gruvbox Rainbow preset (ISC license).
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[](color_ember)\
+$os\
+$username\
+[](bg:color_gold fg:color_ember)\
+$directory\
+[](fg:color_gold bg:color_green)\
+$git_branch\
+$git_status\
+[](fg:color_green bg:color_teal)\
+$c\
+$cpp\
+$rust\
+$golang\
+$nodejs\
+$bun\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:color_teal bg:color_grey1)\
+$docker_context\
+$conda\
+$pixi\
+[](fg:color_grey1 bg:color_grey2)\
+$time\
+[ ](fg:color_grey2)\
+$line_break$character"""
+
+palette = 'stag_dark'
+
+{{palette}}
+[os]
+disabled = false
+style = "bg:color_ember fg:color_text_light"
+
+[os.symbols]
+Windows = "󰍲 "
+Ubuntu = "󰕈 "
+SUSE = " "
+Raspbian = "󰐿 "
+Mint = "󰣭 "
+Macos = "󰀵 "
+Manjaro = " "
+Linux = "󰌽 "
+Gentoo = "󰣨 "
+Fedora = "󰣛 "
+Alpine = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = "󰣇 "
+Artix = "󰣇 "
+EndeavourOS = " "
+CentOS = " "
+Debian = "󰣚 "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Pop = " "
+
+[username]
+show_always = true
+style_user = "bg:color_ember fg:color_text_light"
+style_root = "bg:color_ember fg:color_text_light"
+format = '[$user ]($style)'
+
+[directory]
+style = "fg:color_text_dark bg:color_gold"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol $branch ](fg:color_text_dark bg:color_green)]($style)'
+
+[git_status]
+style = "bg:color_green"
+format = '[[($all_status$ahead_behind )](fg:color_text_dark bg:color_green)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[bun]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[c]
+symbol = " "
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[php]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[java]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[jj_bookmark]
+symbol = ""
+style = "bg:color_green"
+format = '[[ $symbol $bookmark(@$remote)$diverged( \\(+$overflow_count others\\)) ](fg:color_text_dark bg:color_green)]($style)'
+
+[jj_status]
+style = "bg:color_green"
+format = '[[($all )](fg:color_text_dark bg:color_green)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[python]
+symbol = ""
+style = "bg:color_teal"
+format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:color_grey1"
+format = '[[ $symbol( $context) ](fg:color_teal bg:color_grey1)]($style)'
+
+[conda]
+style = "bg:color_grey1"
+format = '[[ $symbol( $environment) ](fg:color_teal bg:color_grey1)]($style)'
+
+[pixi]
+style = "bg:color_grey1"
+format = '[[ $symbol( $version)( $environment) ](fg:color_text_light bg:color_grey1)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:color_grey2"
+format = '[[  $time ](fg:color_text_light bg:color_grey2)]($style)'
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+success_symbol = '[](bold fg:color_green)'
+error_symbol = '[](bold fg:color_ember)'
+vimcmd_symbol = '[](bold fg:color_green)'
+vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
+vimcmd_replace_symbol = '[](bold fg:color_purple)'
+vimcmd_visual_symbol = '[](bold fg:color_gold)'

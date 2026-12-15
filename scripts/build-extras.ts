@@ -2,6 +2,8 @@
 // The terminal colors are exactly the VS Code terminal's, so a terminal outside VS Code looks the same.
 // Run with every build:  bun run build
 
+import { darkGreys } from "./palette";
+
 const theme = await Bun.file("themes/stag-dark.json").json();
 const c: Record<string, string> = theme.colors;
 const NAME = "Stag Dark";
@@ -237,6 +239,28 @@ fish_pager_color_prefix ${f(role.copper)} --bold
 fish_pager_color_progress ${f(t.background)} --background=${f(role.copper)}
 fish_pager_color_selected_background --background=${f(role.selection)}
 `;
+
+// Starship prompt: the hand-written layout lives in scripts/starship/stag-dark.toml (its first two
+// comment lines are for this repo only); only the palette is filled in here. Segments left to right:
+// you (ember), folder (gold), git (green), language (teal), docker and clock (dark UI greys). Text is
+// shadow on the bright segments and light grey on the dark ones (every pair at least 4.4:1).
+const starshipTemplate = (await Bun.file("scripts/starship/stag-dark.toml").text())
+	.split("\n")
+	.slice(2)
+	.join("\n");
+const starshipPalette = `[palettes.stag_dark]
+color_text_dark = '${t.background}'
+color_text_light = '${t.foreground}'
+color_ember = '${role.ember}'
+color_gold = '${role.gold}'
+color_green = '${role.green}'
+color_teal = '${role.teal}'
+color_purple = '${hex("terminal.ansiMagenta")}'
+color_grey1 = '${darkGreys[2]}'
+color_grey2 = '${darkGreys[1]}'
+`;
+files["starship/stag-dark.toml"] = `${header("#")}# Based on Starship's Gruvbox Rainbow preset (ISC license). Needs a Nerd Font.
+${starshipTemplate.replace("{{palette}}", starshipPalette)}`;
 
 for (const [path, text] of Object.entries(files)) {
 	await Bun.write(`extras/${path}`, text);
