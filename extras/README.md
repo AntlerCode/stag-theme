@@ -56,8 +56,30 @@ A terminal theme colors what programs print; this one colors what you type in fi
 roles as in code: commands red, arguments gold, quoted text sand, variables teal, comments grey. A
 command that doesn't exist turns bright red, so typos stand out. Needs fish 3.4 or newer.
 
-1. Copy `fish/stag-dark.theme` to `~/.config/fish/themes/stag-dark.theme`.
+1. Download it into `~/.config/fish/themes/` by pasting this into fish:
+   ```fish
+   mkdir -p ~/.config/fish/themes; curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/fish/stag-dark.theme -o ~/.config/fish/themes/stag-dark.theme
+   ```
 2. Try it with `fish_config theme choose stag-dark`. To keep it, run `fish_config theme save stag-dark`.
+   Every open fish window switches right away.
+
+## Starship prompt
+
+A colored prompt for [Starship](https://starship.rs) (works in fish, bash, zsh and PowerShell),
+made from the Gruvbox Rainbow preset in Stag colors: you in ember, the folder in gold, the git branch
+in green, the language version in teal, the clock in dark grey. Needs a
+[Nerd Font](https://www.nerdfonts.com) in your terminal for the arrows and icons.
+
+On Linux, macOS and WSL, paste this into your terminal (fish, bash or zsh). It downloads the
+prompt and keeps your current one as `~/.config/starship.toml.bak`:
+
+```sh
+mkdir -p ~/.config; cp -n ~/.config/starship.toml ~/.config/starship.toml.bak 2>/dev/null; curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/starship/stag-dark.toml -o ~/.config/starship.toml
+```
+
+Open a new prompt (or press Enter) to see it. To go back, rename `starship.toml.bak` to
+`starship.toml`. On Windows outside WSL, save `starship/stag-dark.toml` as
+`%USERPROFILE%\.config\starship.toml`.
 
 ## A note on what a terminal theme does
 
