@@ -96,6 +96,13 @@ Once you know the colors, you can read code at a glance:
 The theme is tuned for TypeScript, JavaScript and React, with its own touches for Go, CSS, JSON and
 Markdown. The terminal colors are matched too, so `git status` and `npm audit` fit right in.
 
+## Stag in your terminal
+
+Want the same colors outside VS Code? Stag Dark is available for Ghostty, Kitty, Alacritty, WezTerm,
+Windows Terminal, Ptyxis and iTerm2. Grab the file for your terminal from the
+[`extras` folder](https://github.com/AntlerCode/stag-theme/tree/main/extras) and follow the
+two-step guide there.
+
 ## Tips
 
 - **Turn the bracket guide line off:** set `editor.guides.bracketPairs` to `false` in your settings.
