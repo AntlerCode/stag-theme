@@ -70,6 +70,19 @@ purple `#E066FF`, green `#00FF6A`, repeated from level 4. Unexpected bracket `#F
 guides use the same colors. Meant to pop "like there is no tomorrow": don't tone it down. Until
 2026-12-15 it used different hues (magenta, lime, cyan, electric blue).
 
+### Stag Light (generated, WCAG AA)
+Every text color is at least 4.5:1 on bone, measured on the line highlight `#F6F3ED`; icons, cursor
+and borders at least 3:1. Syntax: gold `#7F6D00` (olive), orange `#BA4C00` (burnt), sand `#7F6A52`
+(taupe), teal `#1C797D`, purple `#865F97`, green `#267D3D`, blue `#5069BE`, punctuation `#6E6E6B`,
+comments `#5A7180`, ember unchanged. Gold, orange and sand were moved apart by hue because at this
+darkness they all turn the same brown. Copper (3.5:1 on bone) stays for non-text (cursor, tab line,
+focus, active icons, badges); where Stag Dark uses copper as text, Stag Light uses shadow.
+High Vis Light brackets: orange `#873300`, purple `#7D00B3`, green `#005B05` (7.5:1, Tibo picked the
+heaviest option), unexpected ember. On a light background bright means faint, so "high vis" there
+means darker and saturated, not brighter.
+All values live in `scripts/build-variants.ts`. Stag Dark is NOT WCAG AA: ember keywords are 2.6:1 on
+shadow, by design (quiet keywords) and ember is locked.
+
 ### Terminal (ANSI)
 Most-used colors go amber > green > blue > purple: cyan (fish arguments/flags) is gold, green is
 green, blue is blue (bright blue: teal), magenta is purple. Status colors (red/yellow) are outside
@@ -80,6 +93,7 @@ as bright yellow / bright red / bright magenta. Those are set to a progression: 
 
 ### Derived UI greys
 `#242426`, `#2F2F32`, `#3B3B3F`, `#4D4D52` (from shadow, for panels, borders, inactive UI).
+Light variants: `#F0ECE4`, `#E6E1D8`, `#D9D3C8`, `#C7C0B3` (from bone), used only for backgrounds.
 
 ## Rejected (don't suggest again)
 Bone as text color (popped too much), birch `#C9C2B6` and light grey as identifier colors ("code, not an
@@ -95,10 +109,15 @@ it to its Done section with the date; add new items there, never back into this 
 
 ## Files
 - `themes/stag-dark.json`: the main theme ("Stag Dark"), self-contained. Edit this directly.
-- `themes/stag-dark-high-vis-brackets.json`: "Stag Dark High Vis Brackets". GENERATED, never edit it
-  by hand. `scripts/build-high-vis.ts` copies the main theme and swaps only the name and the bracket
-  colors (the high-vis bracket values live in that script). Run `bun run build` after changing
-  `stag-dark.json`; packaging also runs it automatically (`vscode:prepublish`).
+- `themes/stag-dark-high-vis-brackets.json`, `themes/stag-light.json`,
+  `themes/stag-light-high-vis-brackets.json`: GENERATED, never edit them by hand.
+  `scripts/build-variants.ts` builds them from `stag-dark.json`: High Vis swaps the name and the bracket
+  colors (the high-vis values live in that script); Light swaps the name, `"type"`, every
+  background key whose color is shadow or a derived grey, and the UI text greys (keys named
+  `...foreground` in `colors` only, mirrored to the same contrast on bone). Syntax colors are swapped
+  everywhere for darker AA versions. The light values live in that script.
+  Run `bun run build` after changing `stag-dark.json`; packaging also runs it automatically
+  (`vscode:prepublish`).
   - `colors`: VS Code UI.
   - `tokenColors`: TextMate rules. Stag's own rules are named `"Stag: ..."`; later/more specific
     rules win.

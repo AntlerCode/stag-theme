@@ -1,7 +1,7 @@
 {
   "name": "stag-theme",
   "displayName": "Stag Theme",
-  "description": "A calm forest-mountain theme, with an optional high-vis brackets variant, by AntlerCode",
+  "description": "A calm forest-mountain theme with brackets you can follow: dark, light and high-vis bracket versions, by AntlerCode",
   "version": "0.0.4",
   "publisher": "antlercode",
   "license": "MIT",
@@ -17,8 +17,8 @@
     "Themes"
   ],
   "scripts": {
-    "build": "bun scripts/build-high-vis.ts",
-    "vscode:prepublish": "bun scripts/build-high-vis.ts"
+    "build": "bun scripts/build-variants.ts",
+    "vscode:prepublish": "bun scripts/build-variants.ts"
   },
   "contributes": {
     "themes": [
@@ -31,6 +31,16 @@
         "label": "Stag Dark High Vis Brackets",
         "uiTheme": "vs-dark",
         "path": "./themes/stag-dark-high-vis-brackets.json"
+      },
+      {
+        "label": "Stag Light",
+        "uiTheme": "vs",
+        "path": "./themes/stag-light.json"
+      },
+      {
+        "label": "Stag Light High Vis Brackets",
+        "uiTheme": "vs",
+        "path": "./themes/stag-light-high-vis-brackets.json"
       }
     ],
     "configurationDefaults": {

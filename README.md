@@ -22,9 +22,9 @@ block opens and closes, even five levels deep in JSX.
 - **One accent for "you are here".** The cursor, the active tab, the current line number, search
   results and buttons are all aged copper. Everything else in the interface stays neutral.
 
-## Two versions: pick your bracket volume
+## Pick your bracket volume
 
-Stag comes in two versions. The code colors are identical; only the brackets change.
+Stag Dark comes in two versions. The code colors are identical; only the brackets change.
 
 ### Stag Dark
 
@@ -47,17 +47,34 @@ Look at line 23, `))}`: in Stag Dark the three closing brackets are soft orange,
 High Vis Brackets they're bright enough to spot from across the room. A bracket without a partner is
 always shown in red, in both versions.
 
+### Prefer a light background?
+
+Stag also comes in two light versions, on a warm bone background instead of near-black:
+
+- **Stag Light**: the same color roles as Stag Dark, darkened so every color stays readable on a
+  light background. Gold becomes olive, orange becomes burnt orange, strings become taupe.
+- **Stag Light High Vis Brackets**: the same, with extra bold brackets in deep rust, violet and
+  forest green. On a light background, brackets stand out by being darker and richer than the code
+  around them rather than brighter.
+
+Both light versions meet the WCAG AA contrast standard: every bit of text is at least 4.5:1 against
+the background, also on the line you're editing.
+
 ## Install
 
 1. Open the Extensions view in VS Code (`Ctrl+Shift+X`, or `Cmd+Shift+X` on Mac).
 2. Search for **Stag Theme** and click **Install**.
-3. Press `Ctrl+K` then `Ctrl+T` (`Cmd+K` then `Cmd+T` on Mac) and pick **Stag Dark** or
-   **Stag Dark High Vis Brackets**.
+3. Press `Ctrl+K` then `Ctrl+T` (`Cmd+K` then `Cmd+T` on Mac) and pick one of the four versions:
+   **Stag Dark**, **Stag Dark High Vis Brackets**, **Stag Light** or **Stag Light High Vis Brackets**.
+
+That's it: there's nothing to set up for the brackets. Bracket colors are built into VS Code and on
+by default, and Stag turns on the bracket pair guide line for you, so the line that connects the
+bracket pair you're in shows up right after installing. No settings to change.
 
 Using VSCodium, Cursor or another editor based on VS Code? Stag is also on
 [Open VSX](https://open-vsx.org/).
 
-You can switch between the two versions at any time with the same shortcut. Try both on your own
+You can switch between the versions at any time with the same shortcut. Try them on your own
 code; you'll know within a minute which one you like.
 
 ## What the colors mean
@@ -82,6 +99,8 @@ Markdown. The terminal colors are matched too, so `git status` and `npm audit` f
 ## Tips
 
 - **Turn the bracket guide line off:** set `editor.guides.bracketPairs` to `false` in your settings.
+  Stag only sets it as a default: if you've already chosen your own value, yours always wins. The
+  default applies while Stag Theme is installed, also when you use a different theme.
 - **No bracket colors at all?** Bracket colors are on by default in VS Code. If you turned them off
   at some point, set `editor.bracketPairColorization.enabled` back to `true`.
 

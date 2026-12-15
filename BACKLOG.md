@@ -4,6 +4,9 @@ The single list of everything still to do. Tick a box when it's done, and move f
 **Done** with the date so there's a record. New ideas go under the section that fits.
 
 ## Next up
+- [ ] Light: borders are still the dark greys (`#242426` etc.), maybe too hard on bone.
+- [ ] Light: links and the current line number are shadow instead of copper (copper text fails AA).
+      Links are then only told apart by the underline on hover.
 
 ## Backlog
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if
@@ -12,8 +15,6 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - [ ] Go fields are purple where declared but teal in `t.Label` (grammar limit). Accepted for now.
 
 ## Later
-- [ ] Light variants of both themes: Stag Light and Stag Light High Vis Brackets (bone background).
-      Copper on bone is ~3.3:1, so text in copper needs care.
 
 ## Before publishing
 - [ ] Create the `antlercode` publisher on the Marketplace, then upload the `.vsix`
@@ -26,6 +27,13 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
 
 ## Done
+- [x] 2026-12-15: README describes the light versions (no light screenshots, on purpose).
+- [x] 2026-12-15: High Vis Light brackets: orange `#873300`, purple `#7D00B3`, green `#005B05` (7.5:1).
+- [x] 2026-12-15: Stag Light and Stag Light High Vis Brackets are WCAG AA (contrast audit: every text
+      color at least 4.5:1, every icon/border at least 3:1).
+- [x] 2026-12-15: Light variants, step 1: Stag Light and Stag Light High Vis Brackets exist, generated from
+      Stag Dark with bone backgrounds and darker UI text (`scripts/build-variants.ts`, was
+      `build-high-vis.ts`).
 - [x] 2026-12-15: README screenshots (TSX in both themes). Screenshots stay out of the `.vsix`; the
       Marketplace loads them from GitHub, so the repo must be public and pushed before publishing.
 - [x] 2026-12-15: Brackets in both themes are orange, purple, green, repeated from level 4 (blue and then
