@@ -17,6 +17,13 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - [ ] Go fields are purple where declared but teal in `t.Label` (grammar limit). Accepted for now.
 
 ## Later
+- [ ] From 2027-06-14 (extension 6 months on the Marketplace): apply for the verified publisher badge
+      with `antlercode.dev` (registered 2026-06-29, so old enough from 2026-12-29). Marketplace manage
+      page → publisher → Details → Verified domain → Save → Verify, add the TXT record to DNS, review
+      takes up to 5 business days. Changing the publisher display name later removes the badge.
+- [ ] Before that: make `https://antlercode.dev` answer 200 itself. It now redirects (308) to `www.`,
+      and Microsoft requires a 200 from the domain (subdomains like www don't count).
+- [ ] Open VSX namespace claim: https://github.com/EclipseFdn/open-vsx.org/issues/17329 (wait for approval).
 
 ## Before publishing
 - [ ] Create the `antlercode` publisher on the Marketplace, then upload the `.vsix`
