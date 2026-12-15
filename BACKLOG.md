@@ -4,9 +4,6 @@ The single list of everything still to do. Tick a box when it's done, and move f
 **Done** with the date so there's a record. New ideas go under the section that fits.
 
 ## Next up
-- [ ] Light: borders are still the dark greys (`#242426` etc.), maybe too hard on bone.
-- [ ] Light: links and the current line number are shadow instead of copper (copper text fails AA).
-      Links are then only told apart by the underline on hover.
 
 ## Backlog
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if

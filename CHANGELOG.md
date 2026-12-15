@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0
+- New: Stag Light and Stag Light High Vis Brackets, on a bone background. Both meet the WCAG AA
+  contrast standard.
+- Brackets are orange, purple and green, repeated from level 4, in every version. High Vis Brackets
+  uses the same three colors turned all the way up.
+- CSS: plain words in values (like `opacity` in `transition`) and the `#` of hex colors are orange.
+- New README with screenshots and a guide to the versions.
+
 ## 0.0.4
 - The extension is now called Stag Theme and has an icon.
 - All remaining Gruvbox colors are replaced with Stag's own palette.
