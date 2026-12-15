@@ -1,0 +1,22 @@
+/* Forest trail card */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+.trail-card > h2,
+#summit::before {
+  content: "\2192";
+  color: #b87333;
+  padding: 1.5rem calc(100% - 2px);
+  transform: rotate(45deg) scale(1.1);
+  transition: opacity 200ms ease-in-out;
+}
+
+.trail-card:hover {
+  background: var(--stag-shadow, rgba(26, 26, 27, 0.8));
+}
+
+@media (min-width: 768px) {
+  a:not(.active)::after { display: none !important; }
+}
