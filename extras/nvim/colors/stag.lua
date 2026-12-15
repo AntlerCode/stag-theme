@@ -1,0 +1,1 @@
+require("stag").load("dark")

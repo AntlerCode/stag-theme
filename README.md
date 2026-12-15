@@ -104,6 +104,17 @@ you type. Grab the file you need from the
 [`extras` folder](https://github.com/AntlerCode/stag-theme/tree/main/extras) and follow the
 two-step guide there.
 
+## Stag in Neovim
+
+All four versions are available for Neovim as
+[stag.nvim](https://github.com/AntlerCode/stag.nvim), with the same colors, Treesitter and LSP
+support, and the orange, purple and green brackets (through rainbow-delimiters.nvim). With
+lazy.nvim:
+
+```lua
+{ "AntlerCode/stag.nvim", lazy = false, priority = 1000, config = function() vim.cmd.colorscheme("stag") end }
+```
+
 ## Tips
 
 - **Turn the bracket guide line off:** set `editor.guides.bracketPairs` to `false` in your settings.
