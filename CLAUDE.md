@@ -146,9 +146,15 @@ grey→dark grey) and then applying the Stag choices above. From now on, edit th
 - Install locally so the normal VS Code window uses it: `code --install-extension <file>.vsix --force`,
   then "Developer: Reload Window". The F5 window uses the files directly; the normal window only
   changes after a package + install.
-- Publish: create publisher on the Marketplace management page and upload the `.vsix` manually.
-  Azure DevOps global PATs were retired Dec 1, 2026, so skip the PAT route; for automation use
-  GitHub Actions Trusted Publishing (`vsce publish --oidc`).
+- Publish (VS Code Marketplace + Open VSX + GitHub release): bump `version` and add a CHANGELOG entry,
+  commit, merge to `main`, then push a tag: `git tag v0.1.1 && git push origin v0.1.1`.
+  `.github/workflows/release.yml` checks the tag matches `package.json`, packages once and publishes:
+  Marketplace via trusted publishing (`vsce publish --oidc`, workflow registered on the `antlercode`
+  publisher), Open VSX via the `OVSX_PAT` repo secret, and attaches the `.vsix` to a GitHub release.
+  The Marketplace refuses an existing version number, so even a README-only change needs a bump.
+  `extras/` is loaded from GitHub, so terminal/fish fixes only need a push to `main`, no release.
+- Pushing from this laptop: plain `git push` has no login; use
+  `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push ...` (gh is logged in).
 
 ## Working with Tibo
 - He's a self-taught TypeScript/React developer (Go + Gin at work), on Fedora at home, WSL at work.

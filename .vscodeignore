@@ -6,3 +6,4 @@ samples/**
 images/**
 !images/stag-theme-logo.png
 extras/**
+.github/**
