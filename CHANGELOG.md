@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+- Stag Dark for your terminal: Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, Ptyxis and
+  iTerm2, plus a theme for the fish shell. See the `extras` folder on GitHub.
+- The README explains that the bracket guide line is on without any setup.
+
 ## 0.1.0
 - New: Stag Light and Stag Light High Vis Brackets, on a bone background. Both meet the WCAG AA
   contrast standard.
