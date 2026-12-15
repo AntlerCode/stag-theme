@@ -166,6 +166,24 @@ ${iterm.map(([k, v]) => plistColor(k, v)).join("\n")}
 </plist>
 `;
 
+// Source format of the iTerm2-Color-Schemes collection (Gogh-based YAML), which generates Stag Dark
+// for 30+ terminals and puts it in Ghostty's and WezTerm's built-in theme lists.
+files["iterm2-color-schemes/Stag Dark.yml"] = `---
+name: '${NAME}'
+author: 'AntlerCode (https://github.com/AntlerCode/stag-theme)'
+variant: 'dark'
+
+${palette.map((p, i) => `color_${String(i + 1).padStart(2, "0")}: '${p}'`).join("\n")}
+
+background: '${t.background}'
+foreground: '${t.foreground}'
+bold: '${t.foreground}'
+cursor: '${t.cursor}'
+cursor_text: '${t.cursorText}'
+selection: '${t.selection}'
+selection_text: '${t.selectionText}'
+`;
+
 for (const [path, text] of Object.entries(files)) {
 	await Bun.write(`extras/${path}`, text);
 	console.log(`Wrote extras/${path}`);

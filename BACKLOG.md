@@ -4,8 +4,9 @@ The single list of everything still to do. Tick a box when it's done, and move f
 **Done** with the date so there's a record. New ideas go under the section that fits.
 
 ## Next up
-- [ ] Send Stag Dark to iTerm2-Color-Schemes (one pull request puts it in Ghostty's and WezTerm's
-      built-in theme lists and generates it for ~25 terminals).
+- [ ] Wait for the iTerm2-Color-Schemes pull request to be merged:
+      https://github.com/mbadolato/iTerm2-Color-Schemes/pull/953 . Then add "or pick Stag Dark from
+      the built-in list" for Ghostty and WezTerm to `extras/README.md`.
 - [ ] fish theme in `extras/` (dark only): commands red, arguments gold, quotes sand.
 - [ ] Neovim: `AntlerCode/stag.nvim` with all four versions (stag, stag-high-vis, stag-light,
       stag-light-high-vis), Treesitter + LSP + rainbow-delimiters, generated from the same build.
