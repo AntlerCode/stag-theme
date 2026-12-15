@@ -15,7 +15,6 @@ The single list of everything still to do. Tick a box when it's done, and move f
 
 ## Before publishing
 - [ ] Create the `antlercode` publisher on the Marketplace, then upload the `.vsix`
-- [ ] Publish on Open VSX too (the README already points there).
 
 ## Not possible in a theme (for reference)
 - Copper fill on the title bar layout toggles (side bar / panel): VS Code shows their state by icon
@@ -24,6 +23,7 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
 
 ## Done
+- [x] 2026-12-15: Published 0.1.0 on Open VSX (namespace `antlercode`): https://open-vsx.org/extension/antlercode/stag-theme
 - [x] 2026-12-15: README describes the light versions (no light screenshots, on purpose).
 - [x] 2026-12-15: High Vis Light brackets: orange `#873300`, purple `#7D00B3`, green `#005B05` (7.5:1).
 - [x] 2026-12-15: Stag Light and Stag Light High Vis Brackets are WCAG AA (contrast audit: every text
