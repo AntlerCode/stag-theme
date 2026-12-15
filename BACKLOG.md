@@ -10,6 +10,8 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - [ ] Neovim: built in `extras/nvim/` (all four versions; Lua syntax and palettes checked), but not
       yet opened in a real Neovim. Test it, then create `AntlerCode/stag.nvim` from `extras/nvim/`
       and link it from the main README.
+
+## Backlog
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if
       the guide default ever changes from `"active"` to `true`.
 - [ ] `useState<Tine[]>` is all gold (function and type share gold). Accepted for now.
@@ -24,9 +26,6 @@ The single list of everything still to do. Tick a box when it's done, and move f
       and Microsoft requires a 200 from the domain (subdomains like www don't count).
 - [ ] Open VSX namespace claim: https://github.com/EclipseFdn/open-vsx.org/issues/17329 (wait for approval).
 
-## Before publishing
-- [ ] Create the `antlercode` publisher on the Marketplace, then upload the `.vsix`
-
 ## Not possible in a theme (for reference)
 - Copper fill on the title bar layout toggles (side bar / panel): VS Code shows their state by icon
   shape only, in the title bar text color.
@@ -34,6 +33,8 @@ The single list of everything still to do. Tick a box when it's done, and move f
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
 
 ## Done
+- [x] 2026-12-15: Published on the VS Code Marketplace (publisher `antlercode`); releases now go out
+      through `.github/workflows/release.yml` on version tags (0.1.1 was the first).
 - [x] 2026-12-15: fish theme `extras/fish/stag-dark.theme` (commands ember, arguments gold, quotes sand,
       variables teal, unknown commands `#FF3B3B`).
 - [x] 2026-12-15: Stag Dark for terminals in `extras/` (Ghostty, Kitty, Alacritty, WezTerm, Windows
