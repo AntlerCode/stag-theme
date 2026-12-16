@@ -66,8 +66,8 @@ command that doesn't exist turns bright red, so typos stand out. Needs fish 3.4 
 ## Starship prompt
 
 A colored prompt for [Starship](https://starship.rs) (works in fish, bash, zsh and PowerShell),
-made from the Gruvbox Rainbow preset in Stag colors: you in ember, the folder in gold, the git branch
-in green, the language version in teal, the clock in dark grey. Needs a
+made from the Gruvbox Rainbow preset in Stag colors: you in ember, the folder in copper, the git
+branch in green, the language version in sand, the clock in dark grey. Needs a
 [Nerd Font](https://www.nerdfonts.com) in your terminal for the arrows and icons.
 
 On Linux, macOS and WSL, paste this into your terminal (fish, bash or zsh). It downloads the

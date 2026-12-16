@@ -241,23 +241,32 @@ fish_pager_color_selected_background --background=${f(role.selection)}
 `;
 
 // Starship prompt: the hand-written layout lives in scripts/starship/stag-dark.toml (its first two
-// comment lines are for this repo only); only the palette is filled in here. Segments left to right:
-// you (ember), folder (gold), git (green), language (teal), docker and clock (dark UI greys). Text is
-// shadow on the bright segments and light grey on the dark ones (every pair at least 4.4:1).
+// comment lines are for this repo only); it has a background and a text color slot per segment, filled
+// in here. Segments left to right, Tibo's palette first: you (ember), folder (copper), git (green),
+// language (sand), then docker and clock on dark UI greys. Text is shadow on the bright segments and
+// bone on ember and the greys (the prompt is the one place bone is a text color; every pair is at
+// least 4.6:1). No blue or teal.
+const BONE = "#FAF7F2";
 const starshipTemplate = (await Bun.file("scripts/starship/stag-dark.toml").text())
 	.split("\n")
 	.slice(2)
 	.join("\n");
+const starshipSegments: Record<string, [bg: string, text: string]> = {
+	user: [role.ember, BONE],
+	dir: [role.copper, t.background],
+	git: [role.green, t.background],
+	lang: [role.sand, t.background],
+	extra: [darkGreys[2], BONE],
+	time: [darkGreys[1], BONE],
+};
 const starshipPalette = `[palettes.stag_dark]
-color_text_dark = '${t.background}'
-color_text_light = '${t.foreground}'
-color_ember = '${role.ember}'
-color_gold = '${role.gold}'
-color_green = '${role.green}'
-color_teal = '${role.teal}'
-color_purple = '${hex("terminal.ansiMagenta")}'
-color_grey1 = '${darkGreys[2]}'
-color_grey2 = '${darkGreys[1]}'
+${Object.entries(starshipSegments)
+	.map(([seg, [bg, text]]) => `color_${seg}_bg = '${bg}'\ncolor_${seg}_fg = '${text}'`)
+	.join("\n")}
+color_ok = '${role.green}'
+color_err = '${role.ember}'
+color_vim_replace = '${hex("terminal.ansiMagenta")}'
+color_vim_visual = '${role.gold}'
 `;
 files["starship/stag-dark.toml"] = `${header("#")}# Based on Starship's Gruvbox Rainbow preset (ISC license). Needs a Nerd Font.
 ${starshipTemplate.replace("{{palette}}", starshipPalette)}`;
