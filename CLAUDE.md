@@ -59,14 +59,17 @@ fog = light grey.
 - Light grey `#D0D3CF`: default UI text / unscoped text (not used for code identifiers)
 
 ### Brackets, Stag Dark (main theme, palette colors, by nesting level 1-6)
-Three colors, repeated from level 4 like VS Code's own themes: orange `#FFA24A`, purple `#C9A0DC`,
-green `#4A9E5C`, then orange, purple, green again. Unexpected bracket: ember `#9E3A3E`. Tibo adores
+Three colors, repeated from level 4 like VS Code's own themes: purple `#C9A0DC`, green `#4A9E5C`,
+orange `#FFA24A`, then purple, green, orange again. The order changed on 2026-12-16 (was orange,
+purple, green): an orange level-1 bracket blended into gold function names (`log(`), and a purple
+level-2 bracket into purple keys (`stats: {`). Purple first fixes both; B (purple, orange, green) and
+C (green, orange, purple) were rejected because orange at level 2 sits next to orange numbers. Unexpected bracket: ember `#9E3A3E`. Tibo adores
 these three; don't add a fourth. Tried and rejected for levels 4-6: blue (gentian) at level 5, teal
 at level 5 (too much teal in the theme already, and variables stay teal).
 
 ### Brackets, Stag Dark High Vis Brackets (variant; never call it "neon" in anything user-facing)
-The same three colors in the same order, pushed as vivid as a screen allows: orange `#FF8A00`,
-purple `#E066FF`, green `#00FF6A`, repeated from level 4. Unexpected bracket `#FF3B3B`. Bracket pair
+The same three colors in the same order, pushed as vivid as a screen allows: purple `#E066FF`,
+green `#00FF6A`, orange `#FF8A00`, repeated from level 4. Unexpected bracket `#FF3B3B`. Bracket pair
 guides use the same colors. Meant to pop "like there is no tomorrow": don't tone it down. Until
 2026-12-15 it used different hues (magenta, lime, cyan, electric blue).
 
@@ -77,7 +80,7 @@ and borders at least 3:1. Syntax: gold `#7F6D00` (olive), orange `#BA4C00` (burn
 comments `#5A7180`, ember unchanged. Gold, orange and sand were moved apart by hue because at this
 darkness they all turn the same brown. Copper (3.5:1 on bone) stays for non-text (cursor, tab line,
 focus, active icons, badges); where Stag Dark uses copper as text, Stag Light uses shadow.
-High Vis Light brackets: orange `#873300`, purple `#7D00B3`, green `#005B05` (7.5:1, Tibo picked the
+High Vis Light brackets: purple `#7D00B3`, green `#005B05`, orange `#873300` (7.5:1, Tibo picked the
 heaviest option), unexpected ember. On a light background bright means faint, so "high vis" there
 means darker and saturated, not brighter.
 All values live in `scripts/build-variants.ts`. Stag Dark is NOT WCAG AA: ember keywords are 2.6:1 on

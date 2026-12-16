@@ -8,12 +8,12 @@ import { lightBackgrounds, lightSyntax } from "./palette";
 
 const SOURCE = "themes/stag-dark.json";
 
-// High Vis: the main theme's three bracket colors (orange, purple, green), repeated from level 4
+// High Vis: the main theme's three bracket colors in the same order (purple, green, orange), repeated from level 4
 // like VS Code's own themes, pushed to the most vivid version of each hue.
 const orange = "#FF8A00";
 const purple = "#E066FF";
 const green = "#00FF6A";
-const highVisLevels = [orange, purple, green];
+const highVisLevels = [purple, green, orange];
 const highVisUnexpected = "#FF3B3B";
 
 
@@ -61,7 +61,7 @@ const lightKeys: Record<string, string> = {
 // High Vis Light brackets. On a light background bright means faint, so "high vis" here means
 // darker and saturated: the same three colors at 7.5:1, clearly heavier than the code (4.6:1).
 // Unexpected brackets stay ember.
-const highVisLight = { levels: ["#873300", "#7D00B3", "#005B05"], unexpected: "#9E3A3E" };
+const highVisLight = { levels: ["#7D00B3", "#005B05", "#873300"], unexpected: "#9E3A3E" };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

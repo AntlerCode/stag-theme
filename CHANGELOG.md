@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Brackets now go purple, green, orange (was orange, purple, green), so a bracket never blends into
+  the gold function name or purple key right next to it. Same colors, new order, in every version.
+- String quote marks are the same color as the string.
+- Bash looks like the fish theme: commands red, arguments and flags gold, every variable teal.
+
 ## 0.2.0
 - Stag for Neovim: all four versions, as the `AntlerCode/stag.nvim` plugin.
 - A Stag prompt for Starship (fish, bash, zsh, PowerShell). See the `extras` folder on GitHub.

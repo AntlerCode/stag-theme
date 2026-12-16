@@ -15,7 +15,7 @@ block opens and closes, even five levels deep in JSX.
   harsh blues, no clashing colors right next to each other.
 - **Quiet keywords, loud meaning.** `import`, `const` and `return` are a muted ember red that sits
   back. Functions are gold, variables teal, values orange, so what your code *does* stands out.
-- **Brackets in three colors.** Orange, purple, green, then the same again. Neighbouring levels never
+- **Brackets in three colors.** Purple, green, orange, then the same again. Neighbouring levels never
   share a color, so `))}` is three different brackets you can tell apart.
 - **A guide line for the block you're in.** Click inside any bracket and a line in that bracket's
   color shows where the block starts and ends. Stag turns this on for you.
@@ -28,7 +28,7 @@ Stag Dark comes in two versions. The code colors are identical; only the bracket
 
 ### Stag Dark
 
-The brackets use the same calm orange, purple and green as the rest of the theme. They're easy to
+The brackets use the same calm purple, green and orange as the rest of the theme. They're easy to
 tell apart, but they blend into the code. Pick this one if you want everything to feel quiet and in
 balance.
 
@@ -36,7 +36,7 @@ balance.
 
 ### Stag Dark High Vis Brackets
 
-The same three colors, turned all the way up: bright orange, vivid violet and signal green. Every
+The same three colors, turned all the way up: vivid violet, signal green and bright orange. Every
 bracket jumps off the screen, while the rest of the code stays exactly as calm as in Stag Dark. Pick
 this one if you work in deeply nested code (React, config files, long function chains), or if you
 just want to find the matching bracket without searching.
@@ -108,7 +108,7 @@ two-step guide there.
 
 All four versions are available for Neovim as
 [stag.nvim](https://github.com/AntlerCode/stag.nvim), with the same colors, Treesitter and LSP
-support, and the orange, purple and green brackets (through rainbow-delimiters.nvim). With
+support, and the purple, green and orange brackets (through rainbow-delimiters.nvim). With
 Neovim's built-in plugin manager (0.12 or newer), put this in `~/.config/nvim/init.lua`:
 
 ```lua
