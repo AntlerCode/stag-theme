@@ -1262,6 +1262,53 @@
 				"foreground": "#7D8A8C",
 				"fontStyle": "italic"
 			}
+		},
+		{
+			"name": "Stag: bash matches the fish theme: commands ember (built-ins and your own functions too)",
+			"scope": ["entity.name.command.shell", "support.function.builtin.shell"],
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: bash matches the fish theme: arguments and flags gold (also plain numbers as arguments)",
+			"scope": [
+				"string.unquoted.argument.shell",
+				"string.unquoted.argument constant.other.option",
+				"constant.other.option.dash.shell",
+				"string.unquoted.argument.shell constant.numeric"
+			],
+			"settings": {
+				"foreground": "#F2B43C"
+			}
+		},
+		{
+			"name": "Stag: bash array keys purple, like object keys ([spring]=1)",
+			"scope": "entity.other.attribute-name.bracket.shell",
+			"settings": {
+				"foreground": "#C9A0DC"
+			}
+		},
+		{
+			"name": "Stag: bash matches the fish theme: every variable teal, also $@ $* $# $?",
+			"scope": ["variable.language.special.shell", "variable.parameter.positional.all.shell"],
+			"settings": {
+				"foreground": "#6FC3C7"
+			}
+		},
+		{
+			"name": "Stag: bash case labels are text to compare with, not regex",
+			"scope": "meta.case.entry.pattern.shell string.regexp.unquoted.shell",
+			"settings": {
+				"foreground": "#D9BE8E"
+			}
+		},
+		{
+			"name": "Stag: bash || and && are grey everywhere, also inside [[ ]]",
+			"scope": "keyword.operator.logical.shell",
+			"settings": {
+				"foreground": "#9A9C98"
+			}
 		}
 	],
 	"colors": {
