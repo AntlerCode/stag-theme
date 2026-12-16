@@ -37,8 +37,8 @@ Once everything here is done, release 1.0.0.
 
 ## Done
 - [x] 2026-12-16: GNOME Terminal: `extras/gnome-terminal/stag-dark.sh` (generated) adds or updates a
-      "Stag Dark" dconf profile. Tested on a throwaway dconf (fresh, run twice, existing profiles);
-      not yet seen in GNOME Terminal itself (not installed on Tibo's laptop).
+      "Stag Dark" dconf profile. Tested on a throwaway dconf (fresh, run twice, existing profiles),
+      then installed from GitHub on Tibo's laptop and approved in GNOME Terminal.
 - [x] 2026-12-16: Install guides sweep: every terminal in `extras/README.md` has a download command
       (all URLs checked, tested in fish), Windows Terminal copies via PowerShell; Neovim guides (README
       and stag.nvim) show the built-in `vim.pack` first (tested in a clean Neovim 0.13), then lazy.nvim.
