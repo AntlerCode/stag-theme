@@ -45,7 +45,7 @@ Any other plugin manager works too: install `AntlerCode/stag.nvim`, then run `:c
 
 Neovim doesn't color brackets by nesting level on its own. Install
 [rainbow-delimiters.nvim](https://github.com/HiPhish/rainbow-delimiters.nvim) and Stag colors them
-orange, purple and green, the same as in VS Code. No configuration needed: Stag sets the plugin's
+purple, green and orange, the same as in VS Code. No configuration needed: Stag sets the plugin's
 default colors so neighbouring levels never share a color.
 
 ## Options

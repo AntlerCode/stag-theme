@@ -4,10 +4,8 @@ The single list of everything still to do. Tick a box when it's done, and move f
 **Done** with the date so there's a record. New ideas go under the section that fits.
 
 ## Next up
-- [ ] Function name next to its first bracket: level 1 is orange, right next to gold function names
-      (`log() {`, `useState(`, `fmt.Println(`), so the bracket looks gold in every language. Idea:
-      start the levels at purple (purple, green, orange, repeated); same three colors, other order.
-      Show side-by-side versions in the real VS Code window first.
+- [ ] Retake the README bracket screenshots (`images/brackets-stag-dark.png` and the High Vis one):
+      they still show the old order (orange, purple, green).
 - [ ] Once Ghostty and WezTerm ship a release with the new iTerm2-Color-Schemes, add "or pick Stag
       Dark from the built-in list" for both to `extras/README.md`.
 
@@ -88,6 +86,9 @@ Once everything here is done, release 1.0.0.
   variables (teal).
 
 ## Done
+- [x] 2026-12-16: Bracket order is now purple, green, orange in every version (was orange, purple,
+      green): orange next to gold function names and purple next to purple keys blended. Chosen
+      from four side-by-side options (A).
 - [x] 2026-12-16: GNOME Terminal: `extras/gnome-terminal/stag-dark.sh` (generated) adds or updates a
       "Stag Dark" dconf profile. Tested on a throwaway dconf (fresh, run twice, existing profiles),
       then installed from GitHub on Tibo's laptop and approved in GNOME Terminal.
