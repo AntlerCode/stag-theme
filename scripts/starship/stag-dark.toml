@@ -3,15 +3,15 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](color_ember)\
+[](color_user_bg)\
 $os\
 $username\
-[](bg:color_gold fg:color_ember)\
+[](bg:color_dir_bg fg:color_user_bg)\
 $directory\
-[](fg:color_gold bg:color_green)\
+[](fg:color_dir_bg bg:color_git_bg)\
 $git_branch\
 $git_status\
-[](fg:color_green bg:color_teal)\
+[](fg:color_git_bg bg:color_lang_bg)\
 $c\
 $cpp\
 $rust\
@@ -23,13 +23,13 @@ $java\
 $kotlin\
 $haskell\
 $python\
-[](fg:color_teal bg:color_grey1)\
+[](fg:color_lang_bg bg:color_extra_bg)\
 $docker_context\
 $conda\
 $pixi\
-[](fg:color_grey1 bg:color_grey2)\
+[](fg:color_extra_bg bg:color_time_bg)\
 $time\
-[ ](fg:color_grey2)\
+[ ](fg:color_time_bg)\
 $line_break$character"""
 
 palette = 'stag_dark'
@@ -37,7 +37,7 @@ palette = 'stag_dark'
 {{palette}}
 [os]
 disabled = false
-style = "bg:color_ember fg:color_text_light"
+style = "bg:color_user_bg fg:color_user_fg"
 
 [os.symbols]
 Windows = "󰍲 "
@@ -65,12 +65,12 @@ Pop = " "
 
 [username]
 show_always = true
-style_user = "bg:color_ember fg:color_text_light"
-style_root = "bg:color_ember fg:color_text_light"
+style_user = "bg:color_user_bg fg:color_user_fg"
+style_root = "bg:color_user_bg fg:color_user_fg"
 format = '[$user ]($style)'
 
 [directory]
-style = "fg:color_text_dark bg:color_gold"
+style = "fg:color_dir_fg bg:color_dir_bg"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -84,104 +84,104 @@ truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:color_green"
-format = '[[ $symbol $branch ](fg:color_text_dark bg:color_green)]($style)'
+style = "bg:color_git_bg"
+format = '[[ $symbol $branch ](fg:color_git_fg bg:color_git_bg)]($style)'
 
 [git_status]
-style = "bg:color_green"
-format = '[[($all_status$ahead_behind )](fg:color_text_dark bg:color_green)]($style)'
+style = "bg:color_git_bg"
+format = '[[($all_status$ahead_behind )](fg:color_git_fg bg:color_git_bg)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [bun]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [c]
 symbol = " "
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [cpp]
 symbol = " "
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [php]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [java]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [jj_bookmark]
 symbol = ""
-style = "bg:color_green"
-format = '[[ $symbol $bookmark(@$remote)$diverged( \\(+$overflow_count others\\)) ](fg:color_text_dark bg:color_green)]($style)'
+style = "bg:color_git_bg"
+format = '[[ $symbol $bookmark(@$remote)$diverged( \\(+$overflow_count others\\)) ](fg:color_git_fg bg:color_git_bg)]($style)'
 
 [jj_status]
-style = "bg:color_green"
-format = '[[($all )](fg:color_text_dark bg:color_green)]($style)'
+style = "bg:color_git_bg"
+format = '[[($all )](fg:color_git_fg bg:color_git_bg)]($style)'
 
 [kotlin]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [haskell]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [python]
 symbol = ""
-style = "bg:color_teal"
-format = '[[ $symbol( $version) ](fg:color_text_dark bg:color_teal)]($style)'
+style = "bg:color_lang_bg"
+format = '[[ $symbol( $version) ](fg:color_lang_fg bg:color_lang_bg)]($style)'
 
 [docker_context]
 symbol = ""
-style = "bg:color_grey1"
-format = '[[ $symbol( $context) ](fg:color_teal bg:color_grey1)]($style)'
+style = "bg:color_extra_bg"
+format = '[[ $symbol( $context) ](fg:color_extra_fg bg:color_extra_bg)]($style)'
 
 [conda]
-style = "bg:color_grey1"
-format = '[[ $symbol( $environment) ](fg:color_teal bg:color_grey1)]($style)'
+style = "bg:color_extra_bg"
+format = '[[ $symbol( $environment) ](fg:color_extra_fg bg:color_extra_bg)]($style)'
 
 [pixi]
-style = "bg:color_grey1"
-format = '[[ $symbol( $version)( $environment) ](fg:color_text_light bg:color_grey1)]($style)'
+style = "bg:color_extra_bg"
+format = '[[ $symbol( $version)( $environment) ](fg:color_extra_fg bg:color_extra_bg)]($style)'
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:color_grey2"
-format = '[[  $time ](fg:color_text_light bg:color_grey2)]($style)'
+style = "bg:color_time_bg"
+format = '[[  $time ](fg:color_time_fg bg:color_time_bg)]($style)'
 
 [line_break]
 disabled = false
 
 [character]
 disabled = false
-success_symbol = '[](bold fg:color_green)'
-error_symbol = '[](bold fg:color_ember)'
-vimcmd_symbol = '[](bold fg:color_green)'
-vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
-vimcmd_replace_symbol = '[](bold fg:color_purple)'
-vimcmd_visual_symbol = '[](bold fg:color_gold)'
+success_symbol = '[](bold fg:color_ok)'
+error_symbol = '[](bold fg:color_err)'
+vimcmd_symbol = '[](bold fg:color_ok)'
+vimcmd_replace_one_symbol = '[](bold fg:color_vim_replace)'
+vimcmd_replace_symbol = '[](bold fg:color_vim_replace)'
+vimcmd_visual_symbol = '[](bold fg:color_vim_visual)'

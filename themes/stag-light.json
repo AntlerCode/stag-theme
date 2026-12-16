@@ -1025,6 +1025,18 @@
 			}
 		},
 		{
+			"name": "Stag: string quotes match the string",
+			"scope": [
+				"punctuation.definition.string",
+				"punctuation.definition.string.begin",
+				"punctuation.definition.string.end",
+				"punctuation.definition.string.template"
+			],
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
 			"name": "Stag: arrow is a keyword",
 			"scope": [
 				"storage.type.function.arrow"
