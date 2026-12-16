@@ -1309,6 +1309,50 @@
 			"settings": {
 				"foreground": "#9A9C98"
 			}
+		},
+		{
+			"name": "Stag: C/C++ names the grammar leaves untagged (variables) are teal, not plain text",
+			"scope": ["source.c", "source.cpp", "source.cuda-cpp"],
+			"settings": {
+				"foreground": "#6FC3C7"
+			}
+		},
+		{
+			"name": "Stag: C/C++ words inside #define bodies are names (teal), not keywords",
+			"scope": "meta.preprocessor.macro",
+			"settings": {
+				"foreground": "#6FC3C7"
+			}
+		},
+		{
+			"name": "Stag: C/C++ built-in types are gold like every other type (int, char, void)",
+			"scope": [
+				"storage.type.built-in.primitive.c",
+				"storage.type.built-in.primitive.cpp",
+				"storage.type.built-in.primitive.cuda-cpp"
+			],
+			"settings": {
+				"foreground": "#F2B43C"
+			}
+		},
+		{
+			"name": "Stag: C/C++ #include and #define are quiet ember like import",
+			"scope": [
+				"source.c keyword.control.directive",
+				"source.cpp keyword.control.directive",
+				"source.c punctuation.definition.directive",
+				"source.cpp punctuation.definition.directive"
+			],
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: sizeof and alignof are keywords like typeof",
+			"scope": ["keyword.operator.sizeof", "keyword.operator.alignof"],
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
 		}
 	],
 	"colors": {

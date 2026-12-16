@@ -41,7 +41,7 @@ Once everything here is done, release 1.0.0.
     - [ ] Dart (Flutter)
     - [ ] Swift
   - Systems:
-    - [ ] C
+    - [x] C (2026-12-16: untagged names teal, `#define` bodies teal, built-in types gold, `#include`/`#define`/`sizeof` ember)
     - [ ] C++
     - [ ] Zig
   - Data and scripting:
@@ -63,6 +63,8 @@ Once everything here is done, release 1.0.0.
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if
       the guide default ever changes from `"active"` to `true`.
 - [ ] `useState<Tine[]>` is all gold (function and type share gold). Accepted for now.
+- [ ] C/C++: the return type sits right before the function name, so `int main(` and `tine_t *tine_new(`
+      are gold next to gold (types and functions share gold). Accepted for now, same as `useState<Tine[]>`.
 - [ ] Go fields are purple where declared but teal in `t.Label` (grammar limit). Accepted for now.
 
 ## Later
@@ -81,6 +83,9 @@ Once everything here is done, release 1.0.0.
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
 - Bash `case` labels: the `)` after `1)`, `start|stop)` or `*)` shows as an unexpected bracket
   (ember). VS Code's bracket matcher doesn't know `case` syntax; the theme can't change that.
+- C grammar: enum values (`SPRING`), struct field declarations and the name in `struct tine` have no
+  tag, so they fall back to teal (Microsoft's C/C++ extension colors enum values orange through
+  semantic highlighting).
 - Bash grammar mistakes: math in `$(( a * 2 + 1 ))` is read as a command (`*` blue, numbers gold);
   an unquoted regex after `=~` has no scope (light grey); `${var//foo/bar}` tags `foo`/`bar` as
   variables (teal).
