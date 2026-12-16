@@ -1,10 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 - Brackets now go purple, green, orange (was orange, purple, green), so a bracket never blends into
   the gold function name or purple key right next to it. Same colors, new order, in every version.
 - String quote marks are the same color as the string.
-- Bash looks like the fish theme: commands red, arguments and flags gold, every variable teal.
+- Bash looks like the fish theme: commands red, arguments and flags gold, every variable teal,
+  `case` labels like strings, and `||` grey everywhere.
+- C and C++: variables are teal instead of plain text, built-in types like `int` are gold like every
+  other type, and `#include`, `#define` and `sizeof` are quiet red like `import`.
+- New terminal: GNOME Terminal. Every terminal in the `extras` guide now has a copy-paste download
+  command, and the Neovim guide shows Neovim's built-in plugin manager.
 
 ## 0.2.0
 - Stag for Neovim: all four versions, as the `AntlerCode/stag.nvim` plugin.
