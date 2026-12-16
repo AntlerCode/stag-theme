@@ -6,11 +6,6 @@ The single list of everything still to do. Tick a box when it's done, and move f
 ## Next up
 - [ ] Once Ghostty and WezTerm ship a release with the new iTerm2-Color-Schemes, add "or pick Stag
       Dark from the built-in list" for both to `extras/README.md`.
-- [ ] Install guides sweep, gaps found:
-  - [ ] Neovim: README and stag.nvim only show lazy.nvim; add Neovim's built-in `vim.pack` example
-        (`vim.pack.add({ "https://github.com/AntlerCode/stag.nvim" })`).
-  - [ ] Terminals: one-command downloads like fish and Starship have, for the other terminals in
-        `extras/README.md`.
 
 ## Road to 1.0.0
 Once everything here is done, release 1.0.0.
@@ -18,7 +13,6 @@ Once everything here is done, release 1.0.0.
       (every token next to its neighbours, Gruvbox's mapping as reference): SQL, Go (again, beyond
       what's done), Rust, Java, HTML, Python, C#, PHP, shell scripts (bash), YAML, TOML, Dockerfile.
 - [ ] JetBrains IDEs (GoLand, WebStorm, IntelliJ...): Stag as a JetBrains theme plugin.
-- [ ] GNOME Terminal: Stag Dark profile colors, plus install steps in `extras/README.md`.
 
 ## Backlog
 - [ ] Inactive bracket pair guide colors (`editorBracketPairGuide.background1-6`), only needed if
@@ -33,7 +27,7 @@ Once everything here is done, release 1.0.0.
       takes up to 5 business days. Changing the publisher display name later removes the badge.
 - [ ] Before that: make `https://antlercode.dev` answer 200 itself. It now redirects (308) to `www.`,
       and Microsoft requires a 200 from the domain (subdomains like www don't count).
-- [ ] Open VSX namespace claim: https://github.com/EclipseFdn/open-vsx.org/issues/17329 (wait for approval).
+- [x] Open VSX namespace claim: https://github.com/EclipseFdn/open-vsx.org/issues/17329 (wait for approval).
 
 ## Not possible in a theme (for reference)
 - Copper fill on the title bar layout toggles (side bar / panel): VS Code shows their state by icon
@@ -42,6 +36,12 @@ Once everything here is done, release 1.0.0.
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
 
 ## Done
+- [x] 2026-12-16: GNOME Terminal: `extras/gnome-terminal/stag-dark.sh` (generated) adds or updates a
+      "Stag Dark" dconf profile. Tested on a throwaway dconf (fresh, run twice, existing profiles);
+      not yet seen in GNOME Terminal itself (not installed on Tibo's laptop).
+- [x] 2026-12-16: Install guides sweep: every terminal in `extras/README.md` has a download command
+      (all URLs checked, tested in fish), Windows Terminal copies via PowerShell; Neovim guides (README
+      and stag.nvim) show the built-in `vim.pack` first (tested in a clean Neovim 0.13), then lazy.nvim.
 - [x] 2026-12-16: String quote marks are sand like the string they wrap (`"Stag: string quotes match
       the string"`, after the punctuation rule). JSON key quotes and `${` `}` stay grey.
 - [x] 2026-12-16: Stag Dark claimed on terminalthemes.com (Tibo), after the iTerm2-Color-Schemes pull

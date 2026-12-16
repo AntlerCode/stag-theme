@@ -16,7 +16,17 @@ generated from the same colors, so both editors look the same.
 
 ## Install
 
-With [lazy.nvim](https://github.com/folke/lazy.nvim):
+With Neovim's built-in plugin manager (Neovim 0.12 or newer), put this in
+`~/.config/nvim/init.lua`:
+
+```lua
+vim.pack.add({ "https://github.com/AntlerCode/stag.nvim" })
+vim.cmd.colorscheme("stag")
+```
+
+The first time you start Neovim it asks to install stag.nvim; say yes.
+
+Or with [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {

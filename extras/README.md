@@ -1,25 +1,35 @@
 # Stag Dark for your terminal
 
 The same colors as the terminal inside VS Code with Stag Dark, for the terminal you use outside it.
-Download the file for your terminal from this folder, then follow its steps below.
+Each section below has a command that downloads the file to the right place; paste it into your
+terminal (it works in fish, bash and zsh). Or download the file from this folder yourself.
 
 These files are generated from `themes/stag-dark.json`. If you want to change a color, change it
 there and run `bun run build`.
 
 ## Ghostty
 
-1. Copy `ghostty/stag-dark` to `~/.config/ghostty/themes/stag-dark`.
+1. Download it into `~/.config/ghostty/themes/`:
+   ```sh
+   mkdir -p ~/.config/ghostty/themes; curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/ghostty/stag-dark -o ~/.config/ghostty/themes/stag-dark
+   ```
 2. Add `theme = stag-dark` to `~/.config/ghostty/config`.
 
 ## Kitty
 
-1. Copy `kitty/stag-dark.conf` to `~/.config/kitty/themes/stag-dark.conf`.
+1. Download it into `~/.config/kitty/themes/`:
+   ```sh
+   mkdir -p ~/.config/kitty/themes; curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/kitty/stag-dark.conf -o ~/.config/kitty/themes/stag-dark.conf
+   ```
 2. Run `kitten themes --reload-in=all stag-dark`, or add `include themes/stag-dark.conf` to
    `~/.config/kitty/kitty.conf`.
 
 ## Alacritty
 
-1. Copy `alacritty/stag-dark.toml` to `~/.config/alacritty/themes/stag-dark.toml`.
+1. Download it into `~/.config/alacritty/themes/`:
+   ```sh
+   mkdir -p ~/.config/alacritty/themes; curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/alacritty/stag-dark.toml -o ~/.config/alacritty/themes/stag-dark.toml
+   ```
 2. Add this to `~/.config/alacritty/alacritty.toml`:
    ```toml
    [general]
@@ -28,26 +38,51 @@ there and run `bun run build`.
 
 ## WezTerm
 
-1. Copy `wezterm/stag-dark.toml` to `~/.config/wezterm/colors/stag-dark.toml`.
+1. Download it into `~/.config/wezterm/colors/`:
+   ```sh
+   mkdir -p ~/.config/wezterm/colors; curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/wezterm/stag-dark.toml -o ~/.config/wezterm/colors/stag-dark.toml
+   ```
 2. Add `config.color_scheme = "Stag Dark"` to your `wezterm.lua`.
 
 ## Windows Terminal
 
-1. Open Windows Terminal, press `Ctrl+,` and click **Open JSON file** (bottom left).
-2. Paste the contents of `windows-terminal/stag-dark.json` into the `"schemes": [ ... ]` list.
+1. Copy the scheme to your clipboard by running this in PowerShell:
+   ```powershell
+   (Invoke-WebRequest https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/windows-terminal/stag-dark.json -UseBasicParsing).Content | Set-Clipboard
+   ```
+2. In Windows Terminal, press `Ctrl+,`, click **Open JSON file** (bottom left) and paste it into
+   the `"schemes": [ ... ]` list. If there's already a scheme in the list, put a comma between them.
 3. Under **Profiles → Defaults → Appearance**, pick **Stag Dark** as the color scheme.
 
 This also covers WSL: its shells run inside Windows Terminal.
 
 ## Ptyxis (Fedora's terminal)
 
-1. Run `ptyxis --import-palette stag-dark.palette` in the folder where you downloaded it.
+1. Download and import it:
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/ptyxis/stag-dark.palette -o /tmp/stag-dark.palette; ptyxis --import-palette /tmp/stag-dark.palette
+   ```
 2. Open **Preferences → Profiles → your profile** and pick **Stag Dark** as the palette (click
    **Show All Palettes** if it isn't listed).
 
+## GNOME Terminal
+
+GNOME Terminal keeps its colors in profiles instead of theme files, so this is a small script that
+adds a **Stag Dark** profile (running it again updates that profile; your other profiles stay).
+
+1. Download and run it:
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/gnome-terminal/stag-dark.sh -o /tmp/stag-dark.sh; sh /tmp/stag-dark.sh
+   ```
+2. Open **Preferences**, click **Stag Dark** under **Profiles**, then the arrow next to it and
+   **Set as Default**. New windows use Stag Dark from then on.
+
 ## iTerm2 (macOS)
 
-1. Double-click `iterm2/Stag Dark.itermcolors` to import it.
+1. Download and import it (or double-click `iterm2/Stag Dark.itermcolors`):
+   ```sh
+   curl -fsSL "https://raw.githubusercontent.com/AntlerCode/stag-theme/main/extras/iterm2/Stag%20Dark.itermcolors" -o "/tmp/Stag Dark.itermcolors"; open "/tmp/Stag Dark.itermcolors"
+   ```
 2. In **Settings → Profiles → Colors**, pick **Stag Dark** under **Color Presets**.
 
 ## fish shell

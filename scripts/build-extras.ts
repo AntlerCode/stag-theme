@@ -240,6 +240,50 @@ fish_pager_color_progress ${f(t.background)} --background=${f(role.copper)}
 fish_pager_color_selected_background --background=${f(role.selection)}
 `;
 
+// GNOME Terminal keeps its colors in dconf profiles, not in a theme file, so Stag ships a small
+// script that adds (or updates) a "Stag Dark" profile. A fixed id means running it again updates
+// the same profile instead of adding a second one. dconf needs no GNOME Terminal schema, so the
+// script also works before GNOME Terminal has been opened once. When the profile list was never
+// written, GNOME Terminal shows only its built-in default profile, so that one is kept in the list.
+const GNOME_ID = "5b0f6c2e-7a1d-4c3b-9e8f-5374616744ab";
+const GNOME_DEFAULT_ID = "b1dcc9dd-5262-4d8d-a863-c897e6d979b9";
+const gnomeKeys: [string, string][] = [
+	["visible-name", `'${NAME}'`],
+	["use-theme-colors", "false"],
+	["background-color", `'${t.background}'`],
+	["foreground-color", `'${t.foreground}'`],
+	["palette", `[${palette.map((p) => `'${p}'`).join(", ")}]`],
+	["cursor-colors-set", "true"],
+	["cursor-background-color", `'${t.cursor}'`],
+	["cursor-foreground-color", `'${t.cursorText}'`],
+	["highlight-colors-set", "true"],
+	["highlight-background-color", `'${t.selection}'`],
+	["highlight-foreground-color", `'${t.selectionText}'`],
+];
+files["gnome-terminal/stag-dark.sh"] = `#!/bin/sh
+${header("#")}# Adds a "Stag Dark" profile to GNOME Terminal, or updates it if it's already there.
+# Run it with:  sh stag-dark.sh
+set -e
+command -v dconf >/dev/null 2>&1 || { echo "dconf not found: this script is for GNOME Terminal on Linux." >&2; exit 1; }
+
+ID=${GNOME_ID}
+P=/org/gnome/terminal/legacy/profiles:
+
+list=$(dconf read "$P/list")
+case "$list" in
+	"") list="['${GNOME_DEFAULT_ID}', '$ID']" ;;
+	"@as []" | "[]") list="['$ID']" ;;
+	*"$ID"*) ;;
+	*) list=$(printf '%s' "$list" | sed "s/]$/, '$ID']/") ;;
+esac
+dconf write "$P/list" "$list"
+
+${gnomeKeys.map(([k, v]) => `dconf write "$P/:$ID/${k}" "${v}"`).join("\n")}
+
+echo "Stag Dark is now a GNOME Terminal profile."
+echo "To use it everywhere: Preferences, click Stag Dark, then its menu (the arrow) and Set as Default."
+`;
+
 // Starship prompt: the hand-written layout lives in scripts/starship/stag-dark.toml (its first two
 // comment lines are for this repo only); it has a background and a text color slot per segment, filled
 // in here. Segments left to right, Tibo's palette first: you (ember), folder (copper), git (green),

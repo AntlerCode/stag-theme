@@ -99,7 +99,7 @@ Markdown. The terminal colors are matched too, so `git status` and `npm audit` f
 ## Stag in your terminal
 
 Want the same colors outside VS Code? Stag Dark is available for Ghostty, Kitty, Alacritty, WezTerm,
-Windows Terminal, Ptyxis and iTerm2, plus a theme for the fish shell that colors your commands as
+Windows Terminal, Ptyxis, GNOME Terminal and iTerm2, plus a theme for the fish shell that colors your commands as
 you type and a [Starship](https://starship.rs) prompt. Grab the file you need from the
 [`extras` folder](https://github.com/AntlerCode/stag-theme/tree/main/extras) and follow the
 two-step guide there.
@@ -109,7 +109,14 @@ two-step guide there.
 All four versions are available for Neovim as
 [stag.nvim](https://github.com/AntlerCode/stag.nvim), with the same colors, Treesitter and LSP
 support, and the orange, purple and green brackets (through rainbow-delimiters.nvim). With
-lazy.nvim:
+Neovim's built-in plugin manager (0.12 or newer), put this in `~/.config/nvim/init.lua`:
+
+```lua
+vim.pack.add({ "https://github.com/AntlerCode/stag.nvim" })
+vim.cmd.colorscheme("stag")
+```
+
+With lazy.nvim:
 
 ```lua
 { "AntlerCode/stag.nvim", lazy = false, priority = 1000, config = function() vim.cmd.colorscheme("stag") end }
