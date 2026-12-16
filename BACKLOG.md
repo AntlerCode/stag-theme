@@ -4,14 +4,61 @@ The single list of everything still to do. Tick a box when it's done, and move f
 **Done** with the date so there's a record. New ideas go under the section that fits.
 
 ## Next up
+- [ ] Function name next to its first bracket: level 1 is orange, right next to gold function names
+      (`log() {`, `useState(`, `fmt.Println(`), so the bracket looks gold in every language. Idea:
+      start the levels at purple (purple, green, orange, repeated); same three colors, other order.
+      Show side-by-side versions in the real VS Code window first.
 - [ ] Once Ghostty and WezTerm ship a release with the new iTerm2-Color-Schemes, add "or pick Stag
       Dark from the built-in list" for both to `extras/README.md`.
 
 ## Road to 1.0.0
 Once everything here is done, release 1.0.0.
 - [ ] Check the main languages by hand in Stag Dark, the same way TS/TSX, Go and CSS were checked
-      (every token next to its neighbours, Gruvbox's mapping as reference): SQL, Go (again, beyond
-      what's done), Rust, Java, HTML, Python, C#, PHP, shell scripts (bash), YAML, TOML, Dockerfile.
+      (every token next to its neighbours, Gruvbox's mapping as reference). Snippets are in
+      `~/projects/stag-snippets/` (outside this repo), one folder per language. Legacy languages
+      (Perl, VB, COBOL, Fortran, Objective-C) are skipped on purpose.
+  - Web:
+    - [ ] TypeScript
+    - [ ] TSX (React)
+    - [ ] JavaScript
+    - [ ] HTML
+    - [ ] CSS
+    - [ ] SCSS
+    - [ ] Vue
+    - [ ] Svelte
+    - [ ] JSON
+    - [ ] GraphQL
+    - [ ] Markdown
+  - Backend and apps:
+    - [ ] Go
+    - [ ] Rust
+    - [ ] Java
+    - [ ] Kotlin
+    - [ ] C#
+    - [ ] Python
+    - [ ] PHP
+    - [ ] Ruby
+    - [ ] Scala
+    - [ ] Elixir
+    - [ ] Dart (Flutter)
+    - [ ] Swift
+  - Systems:
+    - [ ] C
+    - [ ] C++
+    - [ ] Zig
+  - Data and scripting:
+    - [ ] SQL
+    - [ ] R
+    - [ ] Lua
+    - [x] bash (2026-12-16: matches the fish theme: commands ember, arguments and flags gold, quotes sand,
+          every variable teal incl. `$@`; `case` labels sand; `||` `-z` `-f` grey)
+    - [ ] PowerShell
+  - Config and build:
+    - [ ] YAML
+    - [ ] TOML
+    - [ ] XML
+    - [ ] Dockerfile
+    - [ ] Makefile
 - [ ] JetBrains IDEs (GoLand, WebStorm, IntelliJ...): Stag as a JetBrains theme plugin.
 
 ## Backlog
@@ -34,6 +81,11 @@ Once everything here is done, release 1.0.0.
   shape only, in the title bar text color.
 - Next.js startup banner color: Next.js prints it in a fixed RGB purple.
 - Red command names (`pnpm`, `bun`) in the terminal: that's fish's `fish_color_command`.
+- Bash `case` labels: the `)` after `1)`, `start|stop)` or `*)` shows as an unexpected bracket
+  (ember). VS Code's bracket matcher doesn't know `case` syntax; the theme can't change that.
+- Bash grammar mistakes: math in `$(( a * 2 + 1 ))` is read as a command (`*` blue, numbers gold);
+  an unquoted regex after `=~` has no scope (light grey); `${var//foo/bar}` tags `foo`/`bar` as
+  variables (teal).
 
 ## Done
 - [x] 2026-12-16: GNOME Terminal: `extras/gnome-terminal/stag-dark.sh` (generated) adds or updates a

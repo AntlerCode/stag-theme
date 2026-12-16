@@ -90,6 +90,9 @@ that order. npm audit severities are bold, and VS Code draws bold in bright colo
 as bright yellow / bright red / bright magenta. Those are set to a progression: moderate gold
 `#F2B43C`, high orange `#FFA24A`, critical ember `#9E3A3E`. Command names (`pnpm`, `bun`) should be red; that is a fish setting
 (`fish_color_command`), not something the theme controls.
+Shell languages in the editor (bash/sh/zsh, later PowerShell) match the fish theme, because it's
+what you type in a terminal: commands ember (built-ins and your own functions too), arguments and
+flags gold (plain numbers as arguments too), quotes sand, every variable teal, `|` `||` `&&` grey.
 
 ### Derived UI greys
 `#242426`, `#2F2F32`, `#3B3B3F`, `#4D4D52` (from shadow, for panels, borders, inactive UI).
