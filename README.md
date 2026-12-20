@@ -43,7 +43,7 @@ just want to find the matching bracket without searching.
 
 ![Brackets in Stag Dark High Vis Brackets](images/brackets-high-vis.png)
 
-Look at line 23, `))}`: in Stag Dark the three closing brackets are soft orange, green and purple; in
+Look at line 23, `))}`: in Stag Dark the three closing brackets are soft purple, orange and green; in
 High Vis Brackets they're bright enough to spot from across the room. A bracket without a partner is
 always shown in red, in both versions.
 

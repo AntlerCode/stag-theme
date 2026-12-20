@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 - Every main language checked: the same role gets the same color everywhere. Types are gold
   (`uint8_t`, `u32`, `[string]`, `List<Tine>`), keys purple in YAML and TOML (YAML keys were green), `this` and `self`
   blue, HTML tags green (they were gold next to gold attributes).
@@ -11,6 +11,7 @@
 - PowerShell, Dockerfile and Makefile recipes look like the fish theme: commands red, arguments gold.
 - Small fixes: the `$` of PHP and PowerShell variables, the `@` of decorators, CSS `@media`,
   number prefixes like `0x`, string prefixes like `f""`, and char quotes now match their token.
+- README bracket screenshots show the new bracket order.
 
 ## 0.3.0
 - Brackets now go purple, green, orange (was orange, purple, green), so a bracket never blends into
