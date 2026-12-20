@@ -4,6 +4,10 @@ The single list of everything still to do. Tick a box when it's done, and move f
 **Done** with the date so there's a record. New ideas go under the section that fits.
 
 ## Next up
+- [ ] Look through every snippet in the dev window (reload it first). On 2026-12-20 all languages
+      were fixed with the grammar tester (VS Code's own grammars, or the usual extension's for
+      GraphQL, Elixir, Kotlin, Scala, Svelte, Vue, Zig, TOML); only C, C++ and bash were also
+      checked on screen.
 - [ ] Retake the README bracket screenshots (`images/brackets-stag-dark.png` and the High Vis one):
       they still show the old order (orange, purple, green).
 - [ ] Once Ghostty and WezTerm ship a release with the new iTerm2-Color-Schemes, add "or pick Stag
@@ -16,47 +20,48 @@ Once everything here is done, release 1.0.0.
       `~/projects/stag-snippets/` (outside this repo), one folder per language. Legacy languages
       (Perl, VB, COBOL, Fortran, Objective-C) are skipped on purpose.
   - Web:
-    - [ ] TypeScript
-    - [ ] TSX (React)
-    - [ ] JavaScript
-    - [ ] HTML
-    - [ ] CSS
-    - [ ] SCSS
-    - [ ] Vue
-    - [ ] Svelte
-    - [ ] JSON
-    - [ ] GraphQL
-    - [ ] Markdown
+    - [x] TypeScript
+    - [x] TSX (React)
+    - [x] JavaScript
+    - [x] HTML
+    - [x] CSS
+    - [x] SCSS
+    - [x] Vue
+    - [x] Svelte
+    - [x] JSON
+    - [x] GraphQL
+    - [x] Markdown
   - Backend and apps:
-    - [ ] Go
-    - [ ] Rust
-    - [ ] Java
-    - [ ] Kotlin
-    - [ ] C#
-    - [ ] Python
-    - [ ] PHP
-    - [ ] Ruby
-    - [ ] Scala
-    - [ ] Elixir
-    - [ ] Dart (Flutter)
-    - [ ] Swift
+    - [x] Go
+    - [x] Rust
+    - [x] Java
+    - [x] Kotlin
+    - [x] C#
+    - [x] Python
+    - [x] PHP
+    - [x] Ruby
+    - [x] Scala
+    - [x] Elixir
+    - [x] Dart (Flutter)
+    - [x] Swift
   - Systems:
     - [x] C (2026-12-16: untagged names teal, `#define` bodies teal, built-in types gold, `#include`/`#define`/`sizeof` ember)
-    - [ ] C++
-    - [ ] Zig
+    - [x] C++ (2026-12-20: `uint8_t`/`size_t` and concepts gold like `int`, `*` and `&` always grey,
+          `static_cast`/`new`/`delete`/`typeid` ember)
+    - [x] Zig
   - Data and scripting:
-    - [ ] SQL
-    - [ ] R
-    - [ ] Lua
+    - [x] SQL
+    - [x] R
+    - [x] Lua
     - [x] bash (2026-12-16: matches the fish theme: commands ember, arguments and flags gold, quotes sand,
           every variable teal incl. `$@`; `case` labels sand; `||` `-z` `-f` grey)
-    - [ ] PowerShell
+    - [x] PowerShell
   - Config and build:
-    - [ ] YAML
-    - [ ] TOML
-    - [ ] XML
-    - [ ] Dockerfile
-    - [ ] Makefile
+    - [x] YAML
+    - [x] TOML
+    - [x] XML
+    - [x] Dockerfile
+    - [x] Makefile
 - [ ] JetBrains IDEs (GoLand, WebStorm, IntelliJ...): Stag as a JetBrains theme plugin.
 
 ## Backlog
@@ -86,11 +91,28 @@ Once everything here is done, release 1.0.0.
 - C grammar: enum values (`SPRING`), struct field declarations and the name in `struct tine` have no
   tag, so they fall back to teal (Microsoft's C/C++ extension colors enum values orange through
   semantic highlighting).
+- C++ grammar: names it can't place fall back to teal: the name in `concept Labeled =`, `std::nullopt`,
+  `std::endl`, and sometimes a type (`vector`, `T` in `const std::vector<T>& items`), gold elsewhere.
+  Microsoft's C/C++ extension fixes these through semantic highlighting.
+- Untagged names: Dart, Java, Kotlin, Python, R, Ruby, Scala, SQL and Swift grammars leave
+  variables (and sometimes types or calls) untagged; Stag colors untagged text in those languages
+  teal. Side effect: some commas and colons are teal in Kotlin (fwcd grammar), Scala and SQL. The
+  language extensions (Pylance, Dart, rust-analyzer, Java...) fix this with semantic highlighting.
+- C#: `int`/`string` stay ember (keywords), because the C# extension calls them keywords; LINQ
+  `select` and `Season.Spring` in a switch arm show gold.
+- Rust: struct field declarations (`id: u32`) are teal, field access (`self.tines`) purple.
+- Python: attributes (`self.name`) stay teal without Pylance.
+- PowerShell: the `-` of a flag shares the tag of `=` (grey); `$this` can't be told apart from `$_` (teal).
+- Elixir: keys (`name:`) and atoms (`:ok`) share one tag, both orange.
+- SCSS: a property inside a one-line nested block can read as a tag (`content` blue).
+- Swift: argument labels at the call site (`Stag(name:)`) are gold.
 - Bash grammar mistakes: math in `$(( a * 2 + 1 ))` is read as a command (`*` blue, numbers gold);
   an unquoted regex after `=~` has no scope (light grey); `${var//foo/bar}` tags `foo`/`bar` as
   variables (teal).
 
 ## Done
+- [x] 2026-12-20: JSON uses the main palette: keys ember (quotes too), `true`/`false`/`null` gold,
+      numbers orange, strings sand. Picked B from five side-by-side options (copper keys rejected).
 - [x] 2026-12-16: Bracket order is now purple, green, orange in every version (was orange, purple,
       green): orange next to gold function names and purple next to purple keys blended. Chosen
       from four side-by-side options (A).
