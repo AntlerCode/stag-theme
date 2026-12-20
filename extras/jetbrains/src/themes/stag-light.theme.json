@@ -54,7 +54,7 @@
     },
     "ComboBox": {
       "background": "#FAF7F2",
-      "borderColor": "#D9D3C8",
+      "borderColor": "#242426",
       "focusedBorderColor": "#B87333",
       "nonEditableBackground": "#FAF7F2",
       "ArrowButton": {
@@ -68,7 +68,7 @@
       "matchForeground": "#1A1A1B"
     },
     "Component": {
-      "borderColor": "#D9D3C8",
+      "borderColor": "#242426",
       "focusColor": "#B87333",
       "focusedBorderColor": "#B87333"
     },
@@ -232,17 +232,17 @@
     },
     "TextField": {
       "background": "#FAF7F2",
-      "borderColor": "#D9D3C8",
+      "borderColor": "#242426",
       "focusedBorderColor": "#B87333"
     },
     "PasswordField": {
       "background": "#FAF7F2",
-      "borderColor": "#D9D3C8",
+      "borderColor": "#242426",
       "focusedBorderColor": "#B87333"
     },
     "FormattedTextField": {
       "background": "#FAF7F2",
-      "borderColor": "#D9D3C8",
+      "borderColor": "#242426",
       "focusedBorderColor": "#B87333"
     },
     "TitlePane": {
@@ -316,7 +316,7 @@
       "Objects.YellowDark": "#BA4C00",
       "Objects.GreenAndroid": "#267D3D",
       "Checkbox.Background.Default": "#FAF7F2",
-      "Checkbox.Border.Default": "#C7C0B3",
+      "Checkbox.Border.Default": "#B87333",
       "Checkbox.Background.Selected": "#B87333",
       "Checkbox.Border.Selected": "#B87333",
       "Checkbox.Foreground.Selected": "#1A1A1B",

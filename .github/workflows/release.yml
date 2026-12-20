@@ -38,9 +38,15 @@ jobs:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: bunx ovsx publish stag-theme-${GITHUB_REF_NAME#v}.vsix
 
-      - name: GitHub release with the .vsix
+      # Packaging ran `bun run build` (vscode:prepublish), which also builds the JetBrains plugin.
+      - name: Check the JetBrains plugin was built
+        run: test -s extras/jetbrains/build/stag-theme-jetbrains-${GITHUB_REF_NAME#v}.jar
+
+      - name: GitHub release with the .vsix and the JetBrains plugin
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" stag-theme-${GITHUB_REF_NAME#v}.vsix \
-            --title "Stag Theme ${GITHUB_REF_NAME#v}" --notes "See CHANGELOG.md for what changed."
+            extras/jetbrains/build/stag-theme-jetbrains-${GITHUB_REF_NAME#v}.jar \
+            --title "Stag Theme ${GITHUB_REF_NAME#v}" \
+            --notes "See CHANGELOG.md for what changed. JetBrains IDEs: install the .jar with Settings → Plugins → ⚙ → Install Plugin from Disk."

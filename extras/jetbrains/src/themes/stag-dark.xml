@@ -457,6 +457,16 @@
         <option name="FOREGROUND" value="F2B43C"/>
       </value>
     </option>
+    <option name="PY.PREDEFINED_USAGE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="PY.PREDEFINED_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
     <option name="PY.KEYWORD_ARGUMENT">
       <value>
         <option name="FOREGROUND" value="6FC3C7"/>
@@ -467,9 +477,69 @@
         <option name="FOREGROUND" value="F2B43C"/>
       </value>
     </option>
+    <option name="PY.NESTED_FUNC_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
     <option name="PY.CLASS_DEFINITION">
       <value>
         <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="PY.FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="PY.METHOD_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="PY.TYPE_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="PY.ANNOTATION">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="PY.PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="PY.LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="PY.STRING.B">
+      <value>
+        <option name="FOREGROUND" value="D9BE8E"/>
+      </value>
+    </option>
+    <option name="PY.STRING.U">
+      <value>
+        <option name="FOREGROUND" value="D9BE8E"/>
+      </value>
+    </option>
+    <option name="PY.FSTRING_FRAGMENT_BRACES">
+      <value>
+        <option name="FOREGROUND" value="9A9C98"/>
+      </value>
+    </option>
+    <option name="PY.FSTRING_FRAGMENT_COLON">
+      <value>
+        <option name="FOREGROUND" value="9A9C98"/>
+      </value>
+    </option>
+    <option name="PY.FSTRING_FORMAT_SPEC_NUMBER">
+      <value>
+        <option name="FOREGROUND" value="FFA24A"/>
       </value>
     </option>
     <option name="JS.LOCAL_VARIABLE">
@@ -799,7 +869,12 @@
         <option name="EFFECT_TYPE" value="2"/>
       </value>
     </option>
-    <option name="GO_BUILTIN_TYPE_REFERENCE">
+    <option name="GO_BUILTIN_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="FFA24A"/>
+      </value>
+    </option>
+    <option name="GO_BUILTIN_FUNCTION">
       <value>
         <option name="FOREGROUND" value="F2B43C"/>
       </value>
@@ -809,14 +884,149 @@
         <option name="FOREGROUND" value="F2B43C"/>
       </value>
     </option>
-    <option name="GO_BUILTIN_CONSTANT">
+    <option name="GO_BUILTIN_TYPE_REFERENCE">
       <value>
-        <option name="FOREGROUND" value="FFA24A"/>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_BUILTIN_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_EXPORTED_FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_EXPORTED_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_LOCAL_FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_LOCAL_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_TYPE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_TYPE_SPECIFICATION">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_EXPORTED_INTERFACE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_EXPORTED_STRUCT_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_LOCAL_INTERFACE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_LOCAL_STRUCT_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_EXPORTED_INTERFACE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_EXPORTED_STRUCT">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_LOCAL_INTERFACE">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_LOCAL_STRUCT">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
       </value>
     </option>
     <option name="GO_PACKAGE">
       <value>
         <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_METHOD_RECEIVER">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_FUNCTION_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_SCOPE_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_SHADOWING_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_EXPORTED_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="6FC3C7"/>
+      </value>
+    </option>
+    <option name="GO_LOCAL_VARIABLE_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_LOCAL_VARIABLE_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_LOCAL_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="FFA24A"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_EXPORTED_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="FFA24A"/>
+      </value>
+    </option>
+    <option name="GO_PACKAGE_LOCAL_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="FFA24A"/>
       </value>
     </option>
     <option name="GO_STRUCT_EXPORTED_MEMBER">
@@ -827,6 +1037,47 @@
     <option name="GO_STRUCT_LOCAL_MEMBER">
       <value>
         <option name="FOREGROUND" value="C9A0DC"/>
+      </value>
+    </option>
+    <option name="GO_STRUCT_EXPORTED_MEMBER_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_STRUCT_LOCAL_MEMBER_CALL">
+      <value>
+        <option name="FOREGROUND" value="F2B43C"/>
+      </value>
+    </option>
+    <option name="GO_LABEL">
+      <value>
+        <option name="FOREGROUND" value="C9A0DC"/>
+      </value>
+    </option>
+    <option name="GO_TAG_KEY">
+      <value>
+        <option name="FOREGROUND" value="D9BE8E"/>
+      </value>
+    </option>
+    <option name="GO_TAG_COLON">
+      <value>
+        <option name="FOREGROUND" value="D9BE8E"/>
+      </value>
+    </option>
+    <option name="GO_TAG_VALUE">
+      <value>
+        <option name="FOREGROUND" value="D9BE8E"/>
+      </value>
+    </option>
+    <option name="GO_TAG_TEXT">
+      <value>
+        <option name="FOREGROUND" value="D9BE8E"/>
+      </value>
+    </option>
+    <option name="GO_COMMENT_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="7D8A8C"/>
+        <option name="FONT_TYPE" value="2"/>
       </value>
     </option>
     <option name="BASH.EXTERNAL_COMMAND">
@@ -1076,7 +1327,8 @@
     <option name="FOLDED_TEXT_ATTRIBUTES">
       <value>
         <option name="FOREGROUND" value="7D8A8C"/>
-        <option name="BACKGROUND" value="242426"/>
+        <option name="EFFECT_COLOR" value="3B3B3F"/>
+        <option name="EFFECT_TYPE" value="0"/>
       </value>
     </option>
     <option name="LIVE_TEMPLATE_ATTRIBUTES">
