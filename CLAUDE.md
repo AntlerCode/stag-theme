@@ -166,8 +166,14 @@ it to its Done section with the date; add new items there, never back into this 
   `bun run build`). `src/` holds `META-INF/plugin.xml` (plugin id `dev.antlercode.stag`, version from
   `package.json`) and per version a UI theme (`themes/<id>.theme.json`) plus an editor color scheme
   (`themes/<id>.xml`); colors are read by VS Code key, transparency blended solid onto the
-  background. The installable plugin is `extras/jetbrains/build/stag-theme-<version>.jar` (not
-  committed). JetBrains has no built-in bracket colors: the scheme sets the Rainbow Brackets
+  background. The installable plugin is `extras/jetbrains/build/stag-theme-jetbrains-<version>.jar`
+  (not committed; the release workflow attaches it to the GitHub release), plus
+  `stag-theme-jetbrains.jar` without the version, which IntelliJ IDEA and WebStorm (Flatpak) on this
+  laptop link to from their plugins folder: run `bun run build`, restart the IDE. The plugin icon
+  is `scripts/jetbrains/pluginIcon.svg` (the logo). Key names are per language and differ in
+  spelling (`JSON.PROPERTY_KEY`, `GO_PACKAGE`, `PY.SELF_PARAMETER`); a wrong name is silently
+  ignored, and IntelliJ's own Darcula add-ons override some general keys, so every key they set is
+  set explicitly. JetBrains has no built-in bracket colors: the scheme sets the Rainbow Brackets
   plugin's keys (`ROUND_BRACKETS_RAINBOW_COLOR0`... outermost first, purple, green, orange).
 - `package.json`: extension manifest (`publisher: antlercode`, current version in there). Its
   `configurationDefaults` turns on `editor.guides.bracketPairs: "active"` for anyone with Stag installed.

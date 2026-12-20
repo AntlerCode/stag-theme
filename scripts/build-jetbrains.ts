@@ -1,23 +1,39 @@
 // Builds the JetBrains theme plugin (IntelliJ IDEA, GoLand, WebStorm, PyCharm...) into
 // extras/jetbrains/ from the four VS Code themes. Each version is a UI theme (.theme.json) plus an
 // editor color scheme (.xml); plugin.xml lists them. The installable plugin is
-// extras/jetbrains/build/stag-theme-<version>.jar (not committed).
+// extras/jetbrains/build/stag-theme-jetbrains-<version>.jar (not committed), plus a copy without the
+// version (stag-theme-jetbrains.jar) to link into a local IDE's plugins folder for testing.
 // Run with every build:  bun run build
 import { mkdirSync, rmSync } from "node:fs";
-import { darkGreys, darkSyntax, lightBackgrounds, lightSyntax } from "./palette";
+import {
+	darkGreys,
+	darkSyntax,
+	lightBackgrounds,
+	lightSyntax,
+} from "./palette";
 
 const OUT = "extras/jetbrains";
 const RES = `${OUT}/src`;
 
 const variants = [
-	{ id: "stag-dark", name: "Stag Dark", file: "themes/stag-dark.json", light: false },
+	{
+		id: "stag-dark",
+		name: "Stag Dark",
+		file: "themes/stag-dark.json",
+		light: false,
+	},
 	{
 		id: "stag-dark-high-vis-brackets",
 		name: "Stag Dark High Vis Brackets",
 		file: "themes/stag-dark-high-vis-brackets.json",
 		light: false,
 	},
-	{ id: "stag-light", name: "Stag Light", file: "themes/stag-light.json", light: true },
+	{
+		id: "stag-light",
+		name: "Stag Light",
+		file: "themes/stag-light.json",
+		light: true,
+	},
 	{
 		id: "stag-light-high-vis-brackets",
 		name: "Stag Light High Vis Brackets",
@@ -38,8 +54,13 @@ function blend(over: string, under: string) {
 	if (over.length === 7) return up(over);
 	const a = parseInt(over.slice(7, 9), 16) / 255;
 	const ch = (i: number) =>
-		Math.round(parseInt(over.slice(i, i + 2), 16) * a + parseInt(under.slice(i, i + 2), 16) * (1 - a));
-	return up(`#${[1, 3, 5].map((i) => ch(i).toString(16).padStart(2, "0")).join("")}`);
+		Math.round(
+			parseInt(over.slice(i, i + 2), 16) * a +
+				parseInt(under.slice(i, i + 2), 16) * (1 - a),
+		);
+	return up(
+		`#${[1, 3, 5].map((i) => ch(i).toString(16).padStart(2, "0")).join("")}`,
+	);
 }
 
 type V = (typeof variants)[number];
@@ -51,12 +72,13 @@ async function load(v: V) {
 		if (!c[k]) throw new Error(`${v.file}: missing ${k}`);
 		return up(c[k]);
 	};
-	const role = (hex: string) => (v.light ? `#${lightSyntax[bare(hex)] ?? bare(hex)}` : up(hex));
-	const grey = (hex: string) => (v.light ? `#${lightBackgrounds[bare(hex)]}` : up(hex));
-	const s = Object.fromEntries(Object.entries(darkSyntax).map(([n, h]) => [n, role(h)])) as Record<
-		keyof typeof darkSyntax,
-		string
-	>;
+	const role = (hex: string) =>
+		v.light ? `#${lightSyntax[bare(hex)] ?? bare(hex)}` : up(hex);
+	const grey = (hex: string) =>
+		v.light ? `#${lightBackgrounds[bare(hex)]}` : up(hex);
+	const s = Object.fromEntries(
+		Object.entries(darkSyntax).map(([n, h]) => [n, role(h)]),
+	) as Record<keyof typeof darkSyntax, string>;
 	const [g1, g2, g3, g4] = darkGreys.map(grey);
 	const bg = key("editor.background");
 	return {
@@ -72,7 +94,9 @@ async function load(v: V) {
 		// Copper as text: copper in dark, shadow in light (copper text fails WCAG AA on bone).
 		copperText: key("list.highlightForeground"),
 		onCopper: SHADOW,
-		brackets: [1, 2, 3].map((i) => key(`editorBracketHighlight.foreground${i}`)),
+		brackets: [1, 2, 3].map((i) =>
+			key(`editorBracketHighlight.foreground${i}`),
+		),
 		unexpected: key("editorBracketHighlight.unexpectedBracket.foreground"),
 		solid: (k: string) => blend(key(k), bg),
 		over: (hex: string, alpha: string) => blend(`${hex}${alpha}`, bg),
@@ -82,11 +106,27 @@ async function load(v: V) {
 // ---------- Editor color scheme (.xml) ----------
 
 // The same attributes for a JavaScript key and its TypeScript twin.
-const jsTs = (name: string, a: Attr) => ({ [`JS.${name}`]: a, [`TS.${name}`]: a });
+const jsTs = (name: string, a: Attr) => ({
+	[`JS.${name}`]: a,
+	[`TS.${name}`]: a,
+});
 
-type Attr = { fg?: string; bg?: string; font?: "bold" | "italic" | "bold-italic"; effect?: [string, Effect] };
-type Effect = "box" | "underline" | "wave" | "strike" | "bold-underline" | "dotted";
-const EFFECT: Record<Effect, number> = { box: 0, underline: 1, wave: 2, strike: 3, "bold-underline": 4, dotted: 5 };
+type Attr = {
+	fg?: string;
+	bg?: string;
+	font?: "bold" | "italic" | "bold-italic";
+	effect?: [string, Effect];
+};
+type Effect =
+	"box" | "underline" | "wave" | "strike" | "bold-underline" | "dotted";
+const EFFECT: Record<Effect, number> = {
+	box: 0,
+	underline: 1,
+	wave: 2,
+	strike: 3,
+	"bold-underline": 4,
+	dotted: 5,
+};
 const FONT = { bold: 1, italic: 2, "bold-italic": 3 };
 
 function attrXml(name: string, a: Attr) {
@@ -130,7 +170,9 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 		DELETED_LINES_COLOR: p.key("editorGutter.deletedBackground"),
 		WHITESPACES_MODIFIED_LINES_COLOR: g4,
 		IGNORED_ADDED_LINES_BORDER_COLOR: p.key("editorGutter.addedBackground"),
-		IGNORED_MODIFIED_LINES_BORDER_COLOR: p.key("editorGutter.modifiedBackground"),
+		IGNORED_MODIFIED_LINES_BORDER_COLOR: p.key(
+			"editorGutter.modifiedBackground",
+		),
 		IGNORED_DELETED_LINES_BORDER_COLOR: p.key("editorGutter.deletedBackground"),
 		ANNOTATIONS_COLOR: s.comment,
 		ANNOTATIONS_LAST_COMMIT_COLOR: p.copperText,
@@ -242,13 +284,28 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 		"CSS.URL": { fg: s.sand },
 		"CSS.IMPORTANT": { fg: s.ember },
 
-		// Python.
+		// Python (PyCharm, or the Python plugin). Key names checked against the plugin for 2026.3;
+		// its own dark scheme sets BUILTIN_NAME, KEYWORD_ARGUMENT, PREDEFINED_*, SELF_PARAMETER, STRING.B.
 		"PY.SELF_PARAMETER": { fg: s.blue },
 		"PY.DECORATOR": { fg: s.gold },
 		"PY.BUILTIN_NAME": { fg: s.gold },
+		"PY.PREDEFINED_USAGE": { fg: s.gold },
+		"PY.PREDEFINED_DEFINITION": { fg: s.gold },
 		"PY.KEYWORD_ARGUMENT": { fg: s.teal },
 		"PY.FUNC_DEFINITION": { fg: s.gold },
+		"PY.NESTED_FUNC_DEFINITION": { fg: s.gold },
 		"PY.CLASS_DEFINITION": { fg: s.gold },
+		"PY.FUNCTION_CALL": { fg: s.gold },
+		"PY.METHOD_CALL": { fg: s.gold },
+		"PY.TYPE_PARAMETER": { fg: s.gold },
+		"PY.ANNOTATION": { fg: s.gold },
+		"PY.PARAMETER": { fg: s.teal },
+		"PY.LOCAL_VARIABLE": { fg: s.teal },
+		"PY.STRING.B": { fg: s.sand },
+		"PY.STRING.U": { fg: s.sand },
+		"PY.FSTRING_FRAGMENT_BRACES": { fg: s.grey },
+		"PY.FSTRING_FRAGMENT_COLON": { fg: s.grey },
+		"PY.FSTRING_FORMAT_SPEC_NUMBER": { fg: s.orange },
 
 		// JavaScript / TypeScript. IntelliJ's own Darcula add-ons set several JS keys (locals grey,
 		// globals purple), and TS inherits from JS, so every role is set here for both.
@@ -303,15 +360,57 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 		"PROPERTIES.KEY": { fg: s.purple },
 		"PROPERTIES.KEY_VALUE_SEPARATOR": { fg: s.grey },
 		"PROPERTIES.VALID_STRING_ESCAPE": { fg: s.blue },
-		"PROPERTIES.INVALID_STRING_ESCAPE": { fg: s.blue, effect: [s.ember, "wave"] },
+		"PROPERTIES.INVALID_STRING_ESCAPE": {
+			fg: s.blue,
+			effect: [s.ember, "wave"],
+		},
 
-		// Go.
-		GO_BUILTIN_TYPE_REFERENCE: { fg: s.gold },
-		GO_BUILTIN_FUNCTION_CALL: { fg: s.gold },
+		// Go (GoLand, or the Go plugin). Key names checked against the plugin for 2026.3; its own dark
+		// scheme sets the builtins, calls, METHOD_RECEIVER, PACKAGE, TYPE_REFERENCE and SHADOWING_VARIABLE.
+		// Unlike the VS Code grammar, GoLand knows field access, so `t.Label` is purple here too.
 		GO_BUILTIN_CONSTANT: { fg: s.orange },
+		GO_BUILTIN_FUNCTION: { fg: s.gold },
+		GO_BUILTIN_FUNCTION_CALL: { fg: s.gold },
+		GO_BUILTIN_TYPE_REFERENCE: { fg: s.gold },
+		GO_BUILTIN_VARIABLE: { fg: s.teal },
+		GO_EXPORTED_FUNCTION: { fg: s.gold },
+		GO_EXPORTED_FUNCTION_CALL: { fg: s.gold },
+		GO_LOCAL_FUNCTION: { fg: s.gold },
+		GO_LOCAL_FUNCTION_CALL: { fg: s.gold },
+		GO_TYPE_REFERENCE: { fg: s.gold },
+		GO_TYPE_SPECIFICATION: { fg: s.gold },
+		GO_EXPORTED_INTERFACE_REFERENCE: { fg: s.gold },
+		GO_EXPORTED_STRUCT_REFERENCE: { fg: s.gold },
+		GO_LOCAL_INTERFACE_REFERENCE: { fg: s.gold },
+		GO_LOCAL_STRUCT_REFERENCE: { fg: s.gold },
+		GO_PACKAGE_EXPORTED_INTERFACE: { fg: s.gold },
+		GO_PACKAGE_EXPORTED_STRUCT: { fg: s.gold },
+		GO_PACKAGE_LOCAL_INTERFACE: { fg: s.gold },
+		GO_PACKAGE_LOCAL_STRUCT: { fg: s.gold },
 		GO_PACKAGE: { fg: s.teal },
+		GO_METHOD_RECEIVER: { fg: s.teal },
+		GO_FUNCTION_PARAMETER: { fg: s.teal },
+		GO_LOCAL_VARIABLE: { fg: s.teal },
+		GO_SCOPE_VARIABLE: { fg: s.teal },
+		GO_SHADOWING_VARIABLE: { fg: s.teal },
+		GO_PACKAGE_EXPORTED_VARIABLE: { fg: s.teal },
+		GO_PACKAGE_LOCAL_VARIABLE: { fg: s.teal },
+		GO_LOCAL_VARIABLE_CALL: { fg: s.gold },
+		GO_PACKAGE_LOCAL_VARIABLE_CALL: { fg: s.gold },
+		GO_LOCAL_CONSTANT: { fg: s.orange },
+		GO_PACKAGE_EXPORTED_CONSTANT: { fg: s.orange },
+		GO_PACKAGE_LOCAL_CONSTANT: { fg: s.orange },
 		GO_STRUCT_EXPORTED_MEMBER: { fg: s.purple },
 		GO_STRUCT_LOCAL_MEMBER: { fg: s.purple },
+		GO_STRUCT_EXPORTED_MEMBER_CALL: { fg: s.gold },
+		GO_STRUCT_LOCAL_MEMBER_CALL: { fg: s.gold },
+		GO_LABEL: { fg: s.purple },
+		// Struct tags (`json:"id"`) read as one string, like in VS Code.
+		GO_TAG_KEY: { fg: s.sand },
+		GO_TAG_COLON: { fg: s.sand },
+		GO_TAG_VALUE: { fg: s.sand },
+		GO_TAG_TEXT: { fg: s.sand },
+		GO_COMMENT_REFERENCE: { fg: s.comment, font: "italic" },
 
 		// Shell, fish style: commands ember, variables teal.
 		"BASH.EXTERNAL_COMMAND": { fg: s.ember },
@@ -332,25 +431,39 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 		MARKDOWN_CODE_SPAN: { fg: s.sand },
 		MARKDOWN_CODE_BLOCK: { fg: s.sand },
 		MARKDOWN_LINK_TEXT: { fg: s.sand },
-		MARKDOWN_LINK_DESTINATION: { fg: p.copperText, effect: [p.copperText, "underline"] },
+		MARKDOWN_LINK_DESTINATION: {
+			fg: p.copperText,
+			effect: [p.copperText, "underline"],
+		},
 		MARKDOWN_BOLD: { font: "bold" },
 		MARKDOWN_ITALIC: { font: "italic" },
 		MARKDOWN_HRULE: { fg: s.grey },
 
 		// Editor features: copper is "you are here".
-		IDENTIFIER_UNDER_CARET_ATTRIBUTES: { bg: p.solid("editor.wordHighlightBackground") },
-		WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES: { bg: p.solid("editor.wordHighlightBackground") },
+		IDENTIFIER_UNDER_CARET_ATTRIBUTES: {
+			bg: p.solid("editor.wordHighlightBackground"),
+		},
+		WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES: {
+			bg: p.solid("editor.wordHighlightBackground"),
+		},
 		SEARCH_RESULT_ATTRIBUTES: { bg: copperBg("40") },
 		WRITE_SEARCH_RESULT_ATTRIBUTES: { bg: copperBg("40") },
-		TEXT_SEARCH_RESULT_ATTRIBUTES: { bg: p.solid("editor.findMatchBackground") },
+		TEXT_SEARCH_RESULT_ATTRIBUTES: {
+			bg: p.solid("editor.findMatchBackground"),
+		},
 		MATCHED_BRACE_ATTRIBUTES: {
 			bg: p.solid("editorBracketMatch.background"),
 			effect: [p.key("editorBracketMatch.border"), "box"],
 		},
-		UNMATCHED_BRACE_ATTRIBUTES: { fg: p.unexpected, effect: [p.unexpected, "wave"] },
+		UNMATCHED_BRACE_ATTRIBUTES: {
+			fg: p.unexpected,
+			effect: [p.unexpected, "wave"],
+		},
 		ERRORS_ATTRIBUTES: { effect: [p.key("editorError.foreground"), "wave"] },
 		// Unresolved names keep their color and get a wavy line (ember text would read as a keyword).
-		WRONG_REFERENCES_ATTRIBUTES: { effect: [p.key("editorError.foreground"), "wave"] },
+		WRONG_REFERENCES_ATTRIBUTES: {
+			effect: [p.key("editorError.foreground"), "wave"],
+		},
 		WARNING_ATTRIBUTES: { effect: [p.key("editorWarning.foreground"), "wave"] },
 		WEAK_WARNING_ATTRIBUTES: { effect: [s.grey, "wave"] },
 		INFO_ATTRIBUTES: { effect: [p.key("editorInfo.foreground"), "dotted"] },
@@ -358,14 +471,27 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 		DEPRECATED_ATTRIBUTES: { effect: [s.grey, "strike"] },
 		MARKED_FOR_REMOVAL_ATTRIBUTES: { effect: [s.ember, "strike"] },
 		TODO_DEFAULT_ATTRIBUTES: { fg: s.gold, font: "bold-italic" },
-		HYPERLINK_ATTRIBUTES: { fg: p.copperText, effect: [p.copperText, "underline"] },
-		FOLLOWED_HYPERLINK_ATTRIBUTES: { fg: p.copperText, effect: [p.copperText, "underline"] },
+		HYPERLINK_ATTRIBUTES: {
+			fg: p.copperText,
+			effect: [p.copperText, "underline"],
+		},
+		FOLLOWED_HYPERLINK_ATTRIBUTES: {
+			fg: p.copperText,
+			effect: [p.copperText, "underline"],
+		},
 		CTRL_CLICKABLE: { fg: p.copperText, effect: [p.copperText, "underline"] },
-		INLAY_DEFAULT: { fg: p.key("editorInlayHint.foreground"), bg: p.solid("editorInlayHint.background") },
+		INLAY_DEFAULT: {
+			fg: p.key("editorInlayHint.foreground"),
+			bg: p.solid("editorInlayHint.background"),
+		},
 		INLAY_TEXT_WITHOUT_BACKGROUND: { fg: p.key("editorInlayHint.foreground") },
-		INLINE_PARAMETER_HINT: { fg: p.key("editorInlayHint.foreground"), bg: p.solid("editorInlayHint.background") },
+		INLINE_PARAMETER_HINT: {
+			fg: p.key("editorInlayHint.foreground"),
+			bg: p.solid("editorInlayHint.background"),
+		},
 		INLINE_PARAMETER_HINT_HIGHLIGHTED: { fg: p.fg, bg: g2 },
-		FOLDED_TEXT_ATTRIBUTES: { fg: s.comment, bg: g1 },
+		// Folded code: comment color on the normal background (on g1 it fails AA in light), boxed.
+		FOLDED_TEXT_ATTRIBUTES: { fg: s.comment, effect: [g3, "box"] },
 		LIVE_TEMPLATE_ATTRIBUTES: { effect: [COPPER, "box"] },
 		TEMPLATE_VARIABLE_ATTRIBUTES: { fg: s.teal },
 		BREAKPOINT_ATTRIBUTES: { bg: p.over(s.ember, "33") },
@@ -392,7 +518,9 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 	// ANSI: JetBrains calls white GRAY, bright black DARKGRAY and bright white WHITE.
 	for (const n of ["Red", "Green", "Yellow", "Blue", "Magenta", "Cyan"]) {
 		a[`CONSOLE_${n.toUpperCase()}_OUTPUT`] = { fg: p.key(`terminal.ansi${n}`) };
-		a[`CONSOLE_${n.toUpperCase()}_BRIGHT_OUTPUT`] = { fg: p.key(`terminal.ansiBright${n}`) };
+		a[`CONSOLE_${n.toUpperCase()}_BRIGHT_OUTPUT`] = {
+			fg: p.key(`terminal.ansiBright${n}`),
+		};
 	}
 	a.CONSOLE_BLACK_OUTPUT = { fg: p.key("terminal.ansiBlack") };
 	a.CONSOLE_DARKGRAY_OUTPUT = { fg: p.key("terminal.ansiBrightBlack") };
@@ -400,7 +528,8 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 	a.CONSOLE_WHITE_OUTPUT = { fg: p.key("terminal.ansiBrightWhite") };
 	// Rainbow Brackets plugin: the outermost level is COLOR0. Purple, green, orange, repeated.
 	for (const kind of ["ROUND", "SQUARE", "SQUIGGLY", "ANGLE"])
-		for (let i = 0; i < 10; i++) a[`${kind}_BRACKETS_RAINBOW_COLOR${i}`] = { fg: bracket(i) };
+		for (let i = 0; i < 10; i++)
+			a[`${kind}_BRACKETS_RAINBOW_COLOR${i}`] = { fg: bracket(i) };
 
 	const colorsXml = Object.entries(colors)
 		.map(([k, c]) => `    <option name="${k}" value="${bare(c)}"/>`)
@@ -432,8 +561,19 @@ function uiTheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 	const listSel = p.solid("list.activeSelectionBackground");
 	const listSelInactive = p.solid("list.inactiveSelectionBackground");
 	const hover = p.solid("list.hoverBackground");
-	const sel = { selectionBackground: listSel, selectionForeground: fg, selectionInactiveBackground: listSelInactive };
-	const field = { background: bg, borderColor: g3, focusedBorderColor: COPPER };
+	const sel = {
+		selectionBackground: listSel,
+		selectionForeground: fg,
+		selectionInactiveBackground: listSelInactive,
+	};
+	// Field borders: Stag Light uses VS Code's input.border (dark grey, 3:1 on bone, WCAG AA); Stag Dark
+	// keeps g3, a little more visible than VS Code's #242426 in JetBrains' many settings fields.
+	const border = v.light ? p.key("input.border") : g3;
+	const field = {
+		background: bg,
+		borderColor: border,
+		focusedBorderColor: COPPER,
+	};
 
 	return {
 		name: v.name,
@@ -455,7 +595,12 @@ function uiTheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 				hoverBackground: hover,
 				...sel,
 			},
-			ActionButton: { hoverBackground: g2, hoverBorderColor: g2, pressedBackground: g3, pressedBorderColor: g3 },
+			ActionButton: {
+				hoverBackground: g2,
+				hoverBorderColor: g2,
+				pressedBackground: g3,
+				pressedBorderColor: g3,
+			},
 			Button: {
 				foreground: fg,
 				startBackground: g1,
@@ -473,11 +618,28 @@ function uiTheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 					focusColor: COPPER,
 				},
 			},
-			ComboBox: { ...field, nonEditableBackground: bg, ArrowButton: { background: bg, nonEditableBackground: bg } },
-			CompletionPopup: { selectionBackground: listSel, selectionInactiveBackground: listSelInactive, matchForeground: p.copperText },
-			Component: { borderColor: g3, focusColor: COPPER, focusedBorderColor: COPPER },
+			ComboBox: {
+				...field,
+				nonEditableBackground: bg,
+				ArrowButton: { background: bg, nonEditableBackground: bg },
+			},
+			CompletionPopup: {
+				selectionBackground: listSel,
+				selectionInactiveBackground: listSelInactive,
+				matchForeground: p.copperText,
+			},
+			Component: {
+				borderColor: border,
+				focusColor: COPPER,
+				focusedBorderColor: COPPER,
+			},
 			Counter: { background: COPPER, foreground: p.onCopper },
-			DefaultTabs: { underlineColor: COPPER, inactiveUnderlineColor: g4, hoverBackground: g1, background: bg },
+			DefaultTabs: {
+				underlineColor: COPPER,
+				inactiveUnderlineColor: g4,
+				hoverBackground: g1,
+				background: bg,
+			},
 			EditorTabs: {
 				background: bg,
 				underlineColor: COPPER,
@@ -487,49 +649,129 @@ function uiTheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 				hoverBackground: g1,
 				inactiveColoredFileBackground: bg,
 			},
-			Editor: { background: bg, foreground: fg, SearchField: { background: bg } },
-			FileColor: { Yellow: p.over(s.gold, "1A"), Green: p.over(s.green, "1A"), Blue: g1, Rose: p.over(s.ember, "1A"), Orange: p.over(s.orange, "1A"), Violet: p.over(s.purple, "1A") },
-			Link: { activeForeground: p.copperText, hoverForeground: p.copperText, pressedForeground: p.copperText, visitedForeground: p.copperText },
+			Editor: {
+				background: bg,
+				foreground: fg,
+				SearchField: { background: bg },
+			},
+			FileColor: {
+				Yellow: p.over(s.gold, "1A"),
+				Green: p.over(s.green, "1A"),
+				Blue: g1,
+				Rose: p.over(s.ember, "1A"),
+				Orange: p.over(s.orange, "1A"),
+				Violet: p.over(s.purple, "1A"),
+			},
+			Link: {
+				activeForeground: p.copperText,
+				hoverForeground: p.copperText,
+				pressedForeground: p.copperText,
+				visitedForeground: p.copperText,
+			},
 			List: { background: bg, hoverBackground: hover, ...sel },
-			MainToolbar: { background: bg, inactiveBackground: bg, Dropdown: { hoverBackground: g2, pressedBackground: g3 }, Icon: { hoverBackground: g2, pressedBackground: g3 } },
+			MainToolbar: {
+				background: bg,
+				inactiveBackground: bg,
+				Dropdown: { hoverBackground: g2, pressedBackground: g3 },
+				Icon: { hoverBackground: g2, pressedBackground: g3 },
+			},
 			MainWindow: { background: bg },
-			Menu: { background: g1, borderColor: g2, separatorColor: g2, selectionBackground: listSel },
+			Menu: {
+				background: g1,
+				borderColor: g2,
+				separatorColor: g2,
+				selectionBackground: listSel,
+			},
 			MenuItem: { background: g1, selectionBackground: listSel },
 			NavBar: { borderColor: g2 },
-			Notification: { background: g1, borderColor: g3, errorBackground: g1, errorBorderColor: s.ember },
+			Notification: {
+				background: g1,
+				borderColor: g3,
+				errorBackground: g1,
+				errorBorderColor: s.ember,
+			},
 			Panel: { background: bg },
-			Popup: { background: g1, borderColor: g3, Header: { activeBackground: g1, inactiveBackground: g1 }, separatorColor: g2 },
+			Popup: {
+				background: g1,
+				borderColor: g3,
+				Header: { activeBackground: g1, inactiveBackground: g1 },
+				separatorColor: g2,
+			},
 			PopupMenu: { background: g1, selectionBackground: listSel },
-			ProgressBar: { progressColor: COPPER, indeterminateStartColor: COPPER, indeterminateEndColor: g4, trackColor: g2, passedColor: s.green, failedColor: s.ember },
+			ProgressBar: {
+				progressColor: COPPER,
+				indeterminateStartColor: COPPER,
+				indeterminateEndColor: g4,
+				trackColor: g2,
+				passedColor: s.green,
+				failedColor: s.ember,
+			},
 			ScrollBar: {
 				thumbColor: `#${bare(g2)}99`,
 				hoverThumbColor: g3,
 				Mac: { thumbColor: `#${bare(g2)}99`, hoverThumbColor: g3 },
 				Transparent: { thumbColor: `#${bare(g2)}99`, hoverThumbColor: g3 },
 			},
-			SearchEverywhere: { Header: { background: g1 }, SearchField: { background: g1 }, Tab: { selectedBackground: g2 } },
+			SearchEverywhere: {
+				Header: { background: g1 },
+				SearchField: { background: g1 },
+				Tab: { selectedBackground: g2 },
+			},
 			SearchMatch: { startBackground: COPPER, endBackground: COPPER },
 			SidePanel: { background: bg },
-			StatusBar: { background: bg, borderColor: g2, Widget: { hoverBackground: g2 } },
-			TabbedPane: { underlineColor: COPPER, focusColor: g1, hoverColor: g1, contentAreaColor: g2 },
+			StatusBar: {
+				background: bg,
+				borderColor: g2,
+				Widget: { hoverBackground: g2 },
+			},
+			TabbedPane: {
+				underlineColor: COPPER,
+				focusColor: g1,
+				hoverColor: g1,
+				contentAreaColor: g2,
+			},
 			Table: { background: bg, gridColor: g2, ...sel },
 			TextArea: { background: bg },
 			TextField: field,
 			PasswordField: field,
 			FormattedTextField: field,
 			TitlePane: { background: bg, inactiveBackground: bg },
-			ToggleButton: { onBackground: COPPER, onForeground: p.onCopper, offBackground: g2 },
+			ToggleButton: {
+				onBackground: COPPER,
+				onForeground: p.onCopper,
+				offBackground: g2,
+			},
 			ToolTip: { background: g1, borderColor: g3 },
 			ToolWindow: {
 				background: bg,
 				Header: { background: bg, inactiveBackground: bg },
-				HeaderTab: { selectedInactiveBackground: g1, hoverBackground: g1, underlineColor: COPPER },
+				HeaderTab: {
+					selectedInactiveBackground: g1,
+					hoverBackground: g1,
+					underlineColor: COPPER,
+				},
 				// Active tool window: a copper icon, and only the quietest box behind it.
-				Button: { selectedForeground: COPPER, selectedBackground: g1, hoverBackground: g1 },
+				Button: {
+					selectedForeground: COPPER,
+					selectedBackground: g1,
+					hoverBackground: g1,
+				},
 				Stripe: { background: bg },
 			},
-			Tree: { background: bg, hoverBackground: hover, ...sel, modifiedItemForeground: p.key("gitDecoration.modifiedResourceForeground") },
-			ValidationTooltip: { errorBackground: g1, errorBorderColor: s.ember, warningBackground: g1, warningBorderColor: s.gold },
+			Tree: {
+				background: bg,
+				hoverBackground: hover,
+				...sel,
+				modifiedItemForeground: p.key(
+					"gitDecoration.modifiedResourceForeground",
+				),
+			},
+			ValidationTooltip: {
+				errorBackground: g1,
+				errorBorderColor: s.ember,
+				warningBackground: g1,
+				warningBorderColor: s.gold,
+			},
 			Island: { borderColor: g2 },
 		},
 		icons: {
@@ -552,7 +794,7 @@ function uiTheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 				"Objects.YellowDark": s.orange,
 				"Objects.GreenAndroid": s.green,
 				"Checkbox.Background.Default": bg,
-				"Checkbox.Border.Default": g4,
+				"Checkbox.Border.Default": p.key("checkbox.border"),
 				"Checkbox.Background.Selected": COPPER,
 				"Checkbox.Border.Selected": COPPER,
 				"Checkbox.Foreground.Selected": p.onCopper,
@@ -572,7 +814,10 @@ function uiTheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 async function pluginXml() {
 	const pkg = await Bun.file("package.json").json();
 	const providers = variants
-		.map((v) => `    <themeProvider id="dev.antlercode.stag.${v.id}" path="/themes/${v.id}.theme.json"/>`)
+		.map(
+			(v) =>
+				`    <themeProvider id="dev.antlercode.stag.${v.id}" path="/themes/${v.id}.theme.json"/>`,
+		)
 		.join("\n");
 	return `<!-- Generated by scripts/build-jetbrains.ts, do not edit. -->
 <idea-plugin>
@@ -606,16 +851,31 @@ mkdirSync(`${RES}/META-INF`, { recursive: true });
 mkdirSync(`${RES}/themes`, { recursive: true });
 for (const v of variants) {
 	const p = await load(v);
-	await Bun.write(`${RES}/themes/${v.id}.theme.json`, `${JSON.stringify(uiTheme(v, p), null, 2)}\n`);
+	await Bun.write(
+		`${RES}/themes/${v.id}.theme.json`,
+		`${JSON.stringify(uiTheme(v, p), null, 2)}\n`,
+	);
 	await Bun.write(`${RES}/themes/${v.id}.xml`, scheme(v, p));
 }
 await Bun.write(`${RES}/META-INF/plugin.xml`, await pluginXml());
+// Plugin icon (40x40): the Stag logo, hand-made in scripts/jetbrains/.
+await Bun.write(
+	`${RES}/META-INF/pluginIcon.svg`,
+	Bun.file("scripts/jetbrains/pluginIcon.svg"),
+);
 
 const { version } = await Bun.file("package.json").json();
-const jar = `build/stag-theme-${version}.jar`;
+const jar = `build/stag-theme-jetbrains-${version}.jar`;
 rmSync(`${OUT}/build`, { recursive: true, force: true });
 mkdirSync(`${OUT}/build`, { recursive: true });
 // A JetBrains theme plugin is a plain jar: plugin.xml plus the theme files.
-const zip = Bun.spawnSync(["zip", "-qrX", `../${jar}`, "META-INF", "themes"], { cwd: RES });
+const zip = Bun.spawnSync(["zip", "-qrX", `../${jar}`, "META-INF", "themes"], {
+	cwd: RES,
+});
 if (zip.exitCode !== 0) throw new Error(`zip failed: ${zip.stderr}`);
+// A copy without the version, so a local IDE can link to it and keep working after a version bump.
+await Bun.write(
+	`${OUT}/build/stag-theme-jetbrains.jar`,
+	Bun.file(`${OUT}/${jar}`),
+);
 console.log(`JetBrains: ${OUT}/${jar}`);
