@@ -4,12 +4,6 @@ The single list of everything still to do. Tick a box when it's done, and move f
 **Done** with the date so there's a record. New ideas go under the section that fits.
 
 ## Next up
-- [ ] Look through every snippet in the dev window (reload it first). On 2026-12-20 all languages
-      were fixed with the grammar tester (VS Code's own grammars, or the usual extension's for
-      GraphQL, Elixir, Kotlin, Scala, Svelte, Vue, Zig, TOML); only C, C++ and bash were also
-      checked on screen.
-- [ ] Retake the README bracket screenshots (`images/brackets-stag-dark.png` and the High Vis one):
-      they still show the old order (orange, purple, green).
 - [ ] Once Ghostty and WezTerm ship a release with the new iTerm2-Color-Schemes, add "or pick Stag
       Dark from the built-in list" for both to `extras/README.md`.
 
@@ -111,6 +105,9 @@ Once everything here is done, release 1.0.0.
   variables (teal).
 
 ## Done
+- [x] 2026-12-20: README bracket screenshots retaken in the new order (purple, green, orange); unused
+      screenshots removed from `images/`.
+- [x] 2026-12-20: Every language snippet looked through in the dev window by Tibo, after the grammar-tester fixes.
 - [x] 2026-12-20: JSON uses the main palette: keys ember (quotes too), `true`/`false`/`null` gold,
       numbers orange, strings sand. Picked B from five side-by-side options (copper keys rejected).
 - [x] 2026-12-16: Bracket order is now purple, green, orange in every version (was orange, purple,
