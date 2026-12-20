@@ -588,7 +588,7 @@
 				"source.java variable.other.definition.java"
 			],
 			"settings": {
-				"foreground": "#2F2F32"
+				"foreground": "#1C797D"
 			}
 		},
 		{
@@ -921,7 +921,7 @@
 				"source.powershell variable.other.member.powershell"
 			],
 			"settings": {
-				"foreground": "#9E3A3E"
+				"foreground": "#865F97"
 			}
 		},
 		{
@@ -930,7 +930,7 @@
 				"source.powershell support.function.powershell"
 			],
 			"settings": {
-				"foreground": "#7F6D00"
+				"foreground": "#9E3A3E"
 			}
 		},
 		{
@@ -939,7 +939,7 @@
 				"source.powershell support.function.attribute.powershell"
 			],
 			"settings": {
-				"foreground": "#6E6E6B"
+				"foreground": "#1C797D"
 			}
 		},
 		{
@@ -948,7 +948,7 @@
 				"source.powershell meta.hashtable.assignment.powershell variable.other.readwrite.powershell"
 			],
 			"settings": {
-				"foreground": "#9E3A3E"
+				"foreground": "#865F97"
 			}
 		},
 		{
@@ -1352,6 +1352,925 @@
 			"scope": ["keyword.operator.sizeof", "keyword.operator.alignof"],
 			"settings": {
 				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: C/C++ fixed-width types (uint8_t, size_t) and concepts used as types are gold like int",
+			"scope": [
+				"storage.type.integral",
+				"storage.type.built-in.c",
+				"storage.type.built-in.cpp",
+				"support.type.posix-reserved",
+				"support.type.sys-types",
+				"support.type.pthread",
+				"storage.type.template.argument"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: C++ pointer and reference marks are grey punctuation (auto* p, const T& x)",
+			"scope": ["storage.modifier.pointer", "storage.modifier.reference"],
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: C++ word operators are keywords (static_cast, new, delete, typeid)",
+			"scope": [
+				"keyword.operator.wordlike",
+				"keyword.operator.cast",
+				"keyword.operator.delete",
+				"keyword.operator.typeid",
+				"keyword.operator.noexcept",
+				"keyword.operator.alignas"
+			],
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: C# methods and namespaces are gold like functions everywhere (was Gruvbox sand)",
+			"scope": [
+				"entity.name.function.cs",
+				"entity.name.type.namespace.cs"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: C# variables and parameters are teal",
+			"scope": [
+				"entity.name.variable.local.cs",
+				"entity.name.variable.parameter.cs",
+				"variable.other.readwrite.cs",
+				"entity.name.variable.range-variable.cs",
+				"entity.name.variable.tuple-element.cs"
+			],
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: C# fields and properties are purple where declared, like where they're used",
+			"scope": [
+				"entity.name.variable.field.cs",
+				"entity.name.variable.property.cs",
+				"entity.name.variable.event.cs"
+			],
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: C# enum values are orange like other constants",
+			"scope": "entity.name.variable.enum-member.cs",
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: C# this and base are blue like this in TypeScript",
+			"scope": [
+				"keyword.other.this.cs",
+				"keyword.other.base.cs",
+				"variable.language.this.cs",
+				"variable.language.base.cs"
+			],
+			"settings": {
+				"foreground": "#5069BE"
+			}
+		},
+		{
+			"name": "Stag: C# => is a keyword like the TypeScript arrow",
+			"scope": "keyword.operator.arrow.cs",
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: char quotes match the char ('x')",
+			"scope": [
+				"punctuation.definition.char.begin",
+				"punctuation.definition.char.end"
+			],
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: CSS the @ belongs to its at-rule (@media, @import)",
+			"scope": "keyword.control.at-rule punctuation.definition.keyword",
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: CSS attribute selectors are attributes, gold like in HTML (input[type])",
+			"scope": ["meta.attribute-selector entity.other.attribute-name", "meta.attribute-selector entity.other.attribute-name.css"],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: CSS keyframe from/to are values like 0% and 100%, and 'to right' in gradients",
+			"scope": [
+				"entity.other.keyframe-offset",
+				"keyword.operator.gradient"
+			],
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: SCSS the @ belongs to its keyword (@if, @else, @each, @return)",
+			"scope": "source.css.scss keyword.control punctuation.definition.keyword",
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: SCSS map keys are keys, purple like object keys",
+			"scope": "support.type.map.key.scss",
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: property names used as values are values (transition: opacity 200ms)",
+			"scope": [
+				"meta.property-value support.type.property-name",
+				"meta.property-value support.type.property-name.css"
+			],
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: SCSS &__title and &--mod are class names, gold",
+			"scope": [
+				"entity.other.attribute-name.parent-selector-suffix",
+				"entity.other.attribute-name.parent-selector-suffix punctuation.definition.entity",
+				"entity.other.attribute-name.parent-selector-suffix punctuation.definition.entity.css"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Dart names the built-in grammar leaves untagged are teal, not plain text (the Dart extension adds types)",
+			"scope": "source.dart",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Dockerfile matches the fish style: instructions ember, their arguments gold",
+			"scope": "source.dockerfile",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Go runes are sand like chars in C ('x')",
+			"scope": "constant.other.rune.go",
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: GraphQL fields are props, purple (id: ID!, stag { name })",
+			"scope": [
+				"variable.graphql",
+				"string.unquoted.alias.graphql",
+				"constant.object.key.graphql",
+				"constant.object.key.graphql string.unquoted.graphql"
+			],
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: GraphQL $variables stay teal where they're passed in",
+			"scope": "meta.arguments.graphql variable.graphql",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: GraphQL fragment names and scalars are gold like types",
+			"scope": [
+				"variable.fragment.graphql",
+				"entity.scalar.graphql"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: HTML tags are green like JSX tags (an old Gruvbox rule made them gold, next to gold attributes)",
+			"scope": [
+				"text.html entity.name.tag",
+				"text.html meta.tag entity.name.tag"
+			],
+			"settings": {
+				"foreground": "#267D3D"
+			}
+		},
+		{
+			"name": "Stag: the & and ; of &amp; belong to the entity",
+			"scope": [
+				"constant.character.entity punctuation.definition.entity"
+			],
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: Java names the grammar leaves untagged (variables, fields) are teal, not plain text",
+			"scope": "source.java",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Java package and import are quiet ember like import everywhere",
+			"scope": [
+				"keyword.other.package.java",
+				"keyword.other.import.java"
+			],
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: Java package paths are namespaces, gold",
+			"scope": [
+				"storage.modifier.package.java",
+				"storage.modifier.import.java"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Java types are gold everywhere: int, generics (List<Tine>, T), extends Animal",
+			"scope": [
+				"storage.type.primitive.java",
+				"storage.type.primitive.array.java",
+				"storage.type.generic.java",
+				"entity.other.inherited-class.java"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Java ? in generics and ternary : are grey punctuation; :: is like the dot",
+			"scope": [
+				"storage.type.generic.wildcard.java",
+				"keyword.control.ternary.java",
+				"keyword.control.method-reference.java"
+			],
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: Java instanceof is a keyword like typeof",
+			"scope": "keyword.operator.instanceof.java",
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: Java the @ belongs to its annotation (@Override)",
+			"scope": "punctuation.definition.annotation.java",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Java variables are teal where declared and used (an old Gruvbox rule made them plain text)",
+			"scope": [
+				"source.java variable.other.object",
+				"source.java variable.other.definition",
+				"variable.other.definition.java",
+				"variable.other.object.java"
+			],
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: this and super are blue in every language (the palette's rare color)",
+			"scope": [
+				"variable.language.this",
+				"variable.language.super",
+				"variable.language.self",
+				"variable.language.special.self"
+			],
+			"settings": {
+				"foreground": "#5069BE"
+			}
+		},
+		{
+			"name": "Stag: number suffixes belong to their number (10n, 1_000L)",
+			"scope": [
+				"storage.type.numeric.bigint",
+				"constant.numeric storage.type.numeric"
+			],
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: Elixir the @ belongs to its module attribute (@max_tines)",
+			"scope": "variable.other.constant.elixir punctuation.definition.variable.elixir",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Elixir the : belongs to its atom (:ok, name:)",
+			"scope": "constant.language.symbol.elixir punctuation.definition.constant.elixir",
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: Kotlin names the grammar leaves untagged are teal, not plain text",
+			"scope": "source.kotlin",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Kotlin built-in types are gold (String, Int)",
+			"scope": "support.class.kotlin",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Lua leaves its punctuation (. , :) untagged, so untagged Lua is grey like punctuation",
+			"scope": "source.lua",
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: Lua fields after a dot are props, purple (self.name)",
+			"scope": "entity.other.attribute.lua",
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: Makefile plain values are text, sand (NAME := stag)",
+			"scope": "source.makefile",
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: Makefile targets are what you call, gold like functions; prerequisites are mostly files, sand",
+			"scope": "entity.name.function.target.makefile",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Makefile prerequisites are sand",
+			"scope": "meta.scope.prerequisites.makefile",
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: Makefile recipe lines are shell commands with arguments, gold like Dockerfile",
+			"scope": "meta.scope.recipe.makefile",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Markdown link text is sand like image alt text (comment grey made links look disabled)",
+			"scope": "string.other.link.title.markdown",
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: Markdown --- is punctuation",
+			"scope": "meta.separator.markdown",
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: PHP the $ belongs to its variable, teal",
+			"scope": "punctuation.definition.variable.php",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: PHP the $ of $this is blue like this",
+			"scope": "variable.language.this.php punctuation.definition.variable.php",
+			"settings": {
+				"foreground": "#5069BE"
+			}
+		},
+		{
+			"name": "Stag: PHP class names and types are gold everywhere (new Stag, extends Animal, int, string)",
+			"scope": [
+				"support.class.php",
+				"support.class.builtin.php",
+				"entity.other.inherited-class.php",
+				"keyword.other.type.php"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: PHP attributes are teal like annotations (#[Attribute])",
+			"scope": [
+				"meta.attribute.php",
+				"support.attribute.builtin.php"
+			],
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: PHP named arguments are parameters, teal (name: 'stag')",
+			"scope": "entity.name.variable.parameter.php",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: the decimal point belongs to its number (0.75)",
+			"scope": "constant.numeric punctuation.separator.decimal",
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: PowerShell matches the fish theme: arguments gold (untagged words after a command)",
+			"scope": "source.powershell",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: PowerShell commands ember like fish (Write-Host, Get-ChildItem)",
+			"scope": "support.function.powershell",
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: PowerShell every variable teal, $ included ($Name, $_)",
+			"scope": [
+				"punctuation.definition.variable.powershell",
+				"support.variable.automatic.powershell"
+			],
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: PowerShell $true $null are values, $ included",
+			"scope": "constant.language.powershell punctuation.definition.variable.powershell",
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: PowerShell $this is blue like this",
+			"scope": [
+				"support.variable.automatic.powershell variable.language.this",
+				"variable.language.this.powershell"
+			],
+			"settings": {
+				"foreground": "#5069BE"
+			}
+		},
+		{
+			"name": "Stag: PowerShell .Name and hashtable keys are props, purple",
+			"scope": [
+				"variable.other.member.powershell",
+				"meta.hashtable.assignment.powershell variable.other.readwrite.powershell"
+			],
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: PowerShell types are gold ([string], [Stag])",
+			"scope": "storage.type.powershell",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: PowerShell -and -not are grey like || in bash; @{ @( are punctuation",
+			"scope": [
+				"keyword.operator.logical.powershell",
+				"keyword.other.hashtable.begin.powershell",
+				"keyword.other.array.begin.powershell"
+			],
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: PowerShell attributes are teal like annotations ([CmdletBinding()])",
+			"scope": "support.function.attribute.powershell",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Python names the grammar leaves untagged (variables, modules) are teal, not plain text",
+			"scope": "source.python",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Python built-in functions are functions, gold (print, len, range)",
+			"scope": "support.function.builtin.python",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Python number prefixes and suffixes belong to the number (0xFF, 4j)",
+			"scope": [
+				"storage.type.number.python",
+				"storage.type.imaginary.number.python"
+			],
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: Python string prefixes belong to the string (f\"\", r\"\", b\"\")",
+			"scope": "storage.type.string.python",
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: Python the @ belongs to its decorator",
+			"scope": "punctuation.definition.decorator.python",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Python self is blue as a parameter too, like self.name",
+			"scope": "variable.parameter.function.language.special.self.python",
+			"settings": {
+				"foreground": "#5069BE"
+			}
+		},
+		{
+			"name": "Stag: Python f-string { } are grey like ${ } in JS; !r is a format code, orange like %s",
+			"scope": "constant.character.format.placeholder.other.python",
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: Python f-string !r",
+			"scope": "storage.type.format.python",
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: R names the grammar leaves untagged are teal, not plain text",
+			"scope": "source.r",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: R $ is an accessor like the dot, grey (x$name)",
+			"scope": "keyword.accessor.dollar.r",
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: R list() and friends are functions, gold",
+			"scope": "meta.function-call.r storage.type.r",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Ruby names the grammar leaves untagged (local variables) are teal, also inside #{ }",
+			"scope": "source.ruby",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Ruby the @ and @@ belong to their variable",
+			"scope": "punctuation.definition.variable.ruby",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Ruby classes and constants are gold (Struct, Comparable, < Animal)",
+			"scope": [
+				"support.class.ruby",
+				"entity.other.inherited-class.ruby",
+				"variable.other.constant.ruby"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Ruby the : belongs to its symbol (:id, id:)",
+			"scope": [
+				"punctuation.definition.constant.ruby",
+				"punctuation.definition.constant.hashkey.ruby"
+			],
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: Rust leaves field access untagged (self.tines), so untagged Rust is purple like props",
+			"scope": "source.rust",
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: Rust built-in types are gold like every other type (u32, f64, str, usize)",
+			"scope": [
+				"storage.type.numeric.rust",
+				"storage.type.primitive.rust",
+				"storage.type.core.rust",
+				"entity.name.type.primitive.rust",
+				"entity.name.type.numeric.rust"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Rust attributes are teal like annotations (#[derive])",
+			"scope": [
+				"meta.attribute.rust",
+				"punctuation.definition.attribute.rust"
+			],
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Rust the ' belongs to its lifetime ('a)",
+			"scope": "punctuation.definition.lifetime.rust",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: the dot and e of a float belong to the number (1.5e2)",
+			"scope": [
+				"constant.numeric keyword.operator.exponent",
+				"constant.numeric punctuation.separator.dot.decimal"
+			],
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: char quotes match the char",
+			"scope": "punctuation.definition.char",
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: Scala names the grammar leaves untagged are teal, not plain text",
+			"scope": [
+				"source.scala",
+				"meta.template.expression.scala"
+			],
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Scala chars are sand like strings ('S'); the s of s\"\" belongs to the string",
+			"scope": [
+				"constant.character.literal.scala",
+				"punctuation.definition.character.begin.scala",
+				"punctuation.definition.character.end.scala",
+				"keyword.interpolation.scala"
+			],
+			"settings": {
+				"foreground": "#7F6A52"
+			}
+		},
+		{
+			"name": "Stag: SQL table and column names the grammar leaves untagged are teal, not plain text",
+			"scope": "source.sql",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: SQL column types are gold like types (VARCHAR, INT)",
+			"scope": "storage.type.sql",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: SQL t.name: the alias is teal, the column after the dot purple like a prop",
+			"scope": "constant.other.database-name.sql",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: SQL column after the dot",
+			"scope": "constant.other.table-name.sql",
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: Svelte the $ belongs to its rune ($state, $props)",
+			"scope": "punctuation.definition.variable.svelte",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Svelte directives read like bind:value: the directive word ember, its target gold (class:open)",
+			"scope": "meta.directive entity.other.attribute-name.svelte",
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: Svelte class:open names a CSS class, gold like .open",
+			"scope": "meta.directive.class.svelte variable.parameter.svelte",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Swift names the grammar leaves untagged are teal, not plain text",
+			"scope": "source.swift",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Swift argument labels in a declaration are parameters, teal (func grow(by:))",
+			"scope": "meta.parameter-clause.swift entity.name.function.swift",
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Swift attributes are teal like annotations (@MainActor)",
+			"scope": [
+				"storage.modifier.attribute.swift",
+				"punctuation.definition.attribute.swift"
+			],
+			"settings": {
+				"foreground": "#1C797D"
+			}
+		},
+		{
+			"name": "Stag: Swift generic parameters and inherited types are gold (T, Codable)",
+			"scope": [
+				"variable.language.generic-parameter.swift",
+				"entity.other.inherited-class.swift",
+				"entity.other.inherited-class.swift meta.type-name.swift"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Swift standard properties are props, purple (.first, .count, .isEmpty)",
+			"scope": "support.variable.swift",
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: classes after extends and implements are gold like every type",
+			"scope": [
+				"entity.other.inherited-class",
+				"entity.other.inherited-class.ts",
+				"entity.other.inherited-class.tsx",
+				"entity.other.inherited-class.js"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: YAML keys are keys, purple like JSON and TOML (the grammar calls them tags)",
+			"scope": [
+				"entity.name.tag.yaml",
+				"meta.map.key.yaml entity.name.tag.yaml"
+			],
+			"settings": {
+				"foreground": "#865F97"
+			}
+		},
+		{
+			"name": "Stag: YAML --- is punctuation",
+			"scope": [
+				"entity.other.document.begin.yaml",
+				"entity.other.document.end.yaml"
+			],
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: XML the = inside a tag is punctuation; the & and ; of &amp; belong to the entity",
+			"scope": "meta.tag.xml",
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: XML entity & and ;",
+			"scope": "constant.character.entity.xml punctuation.definition.constant.xml",
+			"settings": {
+				"foreground": "#BA4C00"
+			}
+		},
+		{
+			"name": "Stag: Zig built-in types are gold like every other type (usize, u8, void)",
+			"scope": [
+				"keyword.type.zig",
+				"keyword.type.integer.zig"
+			],
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Zig builtins are functions, gold (@import, @min)",
+			"scope": "support.function.builtin.zig",
+			"settings": {
+				"foreground": "#7F6D00"
+			}
+		},
+		{
+			"name": "Stag: Zig leaves braces and spacing untagged; untagged Zig is grey punctuation",
+			"scope": "source.zig",
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: XML the = in <?xml ?> is punctuation",
+			"scope": "meta.tag.preprocessor.xml",
+			"settings": {
+				"foreground": "#6E6E6B"
+			}
+		},
+		{
+			"name": "Stag: JSON keys are ember, quotes included (Tibo's pick B, 2026-12-20: JSON uses the main palette)",
+			"scope": [
+				"support.type.property-name.json",
+				"support.type.property-name.json punctuation.support.type.property-name.begin.json",
+				"support.type.property-name.json punctuation.support.type.property-name.end.json"
+			],
+			"settings": {
+				"foreground": "#9E3A3E"
+			}
+		},
+		{
+			"name": "Stag: JSON true, false and null are gold; numbers stay orange",
+			"scope": "constant.language.json",
+			"settings": {
+				"foreground": "#7F6D00"
 			}
 		}
 	],

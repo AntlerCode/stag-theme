@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+- Every main language checked: the same role gets the same color everywhere. Types are gold
+  (`uint8_t`, `u32`, `[string]`, `List<Tine>`), keys purple in YAML and TOML (YAML keys were green), `this` and `self`
+  blue, HTML tags green (they were gold next to gold attributes).
+- JSON keys are red (quotes included), `true`/`false`/`null` gold, numbers orange, strings sand.
+- Languages whose grammar leaves variables untagged (Java, Python, Dart, Ruby, SQL, Swift...) show
+  them teal instead of plain text.
+- C# methods are gold instead of string-colored sand, variables teal, properties purple.
+- PowerShell, Dockerfile and Makefile recipes look like the fish theme: commands red, arguments gold.
+- Small fixes: the `$` of PHP and PowerShell variables, the `@` of decorators, CSS `@media`,
+  number prefixes like `0x`, string prefixes like `f""`, and char quotes now match their token.
+
 ## 0.3.0
 - Brackets now go purple, green, orange (was orange, purple, green), so a bracket never blends into
   the gold function name or purple key right next to it. Same colors, new order, in every version.

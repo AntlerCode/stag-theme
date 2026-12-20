@@ -97,6 +97,20 @@ Shell languages in the editor (bash/sh/zsh, later PowerShell) match the fish the
 what you type in a terminal: commands ember (built-ins and your own functions too), arguments and
 flags gold (plain numbers as arguments too), quotes sand, every variable teal, `|` `||` `&&` grey.
 
+### Same role, same color, in every language (checked 2026-12-20)
+- Built-in types are gold like other types (`int`, `u32`, `usize`, `[string]`), except C#, where the
+  C# extension calls them keywords, so they stay ember.
+- `this`/`self`/`super` are blue everywhere. Keys are purple everywhere (YAML, TOML, SCSS maps, GraphQL
+  fields), except JSON: Tibo picked ember keys (quotes included), gold `true`/`false`/`null`, orange
+  numbers, sand strings (2026-12-20, option B of five), so JSON uses the main palette. Copper keys
+  were offered and not picked (copper stays UI only). HTML/XML/Vue/Svelte tags are green.
+- Untagged text: where a grammar leaves variables untagged, Stag colors untagged text teal (C, C++,
+  Dart, Java, Kotlin, Python, R, Ruby, Scala, SQL, Swift); where it leaves punctuation untagged, grey
+  (Lua, Zig); Rust leaves field access untagged, so purple. Never light grey for code.
+- A sigil or prefix belongs to its token: `$` of variables, `@` of decorators and annotations, `:` of
+  atoms and symbols, `0x`/`n`/`j` of numbers, `f`/`r`/`b`/`s` of strings, the `&`/`;` of `&amp;`.
+- Dockerfile and Makefile recipes follow the fish style too: instructions ember, arguments gold.
+
 ### Derived UI greys
 `#242426`, `#2F2F32`, `#3B3B3F`, `#4D4D52` (from shadow, for panels, borders, inactive UI).
 Light variants: `#F0ECE4`, `#E6E1D8`, `#D9D3C8`, `#C7C0B3` (from bone), used only for backgrounds.
