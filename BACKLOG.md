@@ -63,8 +63,8 @@ Once everything here is done, release 1.0.0.
         and IntelliJ's own Darcula scheme; the missing ones are set (Rust, Kotlin, Java, Dart, Sass,
         bash function calls, the new terminal's ANSI colors). Go itself still needs a real Go project
         to look at by eye.
-  - [ ] Check the UI once: one screenshot of a busy window (project tree, a popup, the active tool
-        window icon).
+  - [x] 2026-12-22: UI checked in IntelliJ IDEA (project tree, copper tab line and selection, inlay
+        hints, notification links).
   - [x] 2026-12-20: Go and Python key names checked against the plugins for 2026.3 (downloaded from
         the Marketplace); every key their dark schemes override is set by Stag.
   - [x] 2026-12-22: Every snippet looked at in IntelliJ IDEA (Ultimate trial). Fixed: C/C++ (`OC.*`),
@@ -75,8 +75,7 @@ Once everything here is done, release 1.0.0.
   - [x] 2026-12-20: Light versions measured: every editor and UI text color at least 4.5:1, borders
         and checkboxes at least 3:1 (folded code and field/checkbox borders fixed). A look by eye is
         still welcome.
-  - [ ] Plugin icon: the Stag logo is in for now (`scripts/jetbrains/pluginIcon.svg`). Tibo to pick:
-        A (logo) or B (simple copper antlers), see `~/projects/stag-snippets/jetbrains-icon-options/`.
+  - [x] 2026-12-22: Plugin icon is the same Stag logo as on VS Code (`scripts/jetbrains/pluginIcon.svg`).
   - [ ] Publish on the JetBrains Marketplace (vendor account `AntlerCode`, plugin id
         `dev.antlercode.stag`, never change it), then upload screenshots of `TrailCard.tsx` taken in
         WebStorm (not the VS Code pictures) on the plugin page.
