@@ -65,6 +65,9 @@ Once everything here is done, release 1.0.0.
         window icon).
   - [x] 2026-12-20: Go and Python key names checked against the plugins for 2026.3 (downloaded from
         the Marketplace); every key their dark schemes override is set by Stag.
+  - [x] 2026-12-22: Every snippet looked at in IntelliJ IDEA (Ultimate trial). Fixed: C/C++ (`OC.*`),
+        PHP constants, Ruby locals and special calls, YAML plain values, Lua/Elixir/Swift/SQL/Makefile
+        keys. JSON, CSS, SCSS, HTML, XML, Markdown, TOML, Vue, Svelte, TSX, JS, Elixir, PowerShell OK.
   - Other languages (Java, Kotlin, Python, C#...) are deliberately not checked by hand: they inherit
     the general colors. Fix them when someone reports something.
   - [x] 2026-12-20: Light versions measured: every editor and UI text color at least 4.5:1, borders
@@ -127,6 +130,11 @@ Once everything here is done, release 1.0.0.
   bracket colors). `true`/`false`/`null` in TS/JS are keywords there (ember, not orange); `||` and `!`
   are grey like other operators. Unused symbols take the comment color (an exported component with no
   usages, like `TrailCard` in the showcase, looks grey).
+- JetBrains needs a real project to color most names: in the loose snippets folder Kotlin, Rust, Go,
+  Dart, Scala, Zig and Lua (no SDK, Cargo/CMake project or language server) only get keyword,
+  number and string colors, and SQL types need a database dialect. Bash arguments have no color key
+  (stay plain text). PHP colors `$this` like other variables. C/C++ only works in CLion; IntelliJ
+  IDEA falls back to basic highlighting.
 - WebStorm 2026.3 with TypeScript 7 (the Go compiler) leaves variables, methods and properties
   uncolored (plain text): it hands analysis to the TS 7 language server, which sends no semantic
   colors. TypeScript 5 projects color them normally. Not a theme issue.
