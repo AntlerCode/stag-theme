@@ -167,7 +167,8 @@ it to its Done section with the date; add new items there, never back into this 
   `package.json`) and per version a UI theme (`themes/<id>.theme.json`) plus an editor color scheme
   (`themes/<id>.xml`); colors are read by VS Code key, transparency blended solid onto the
   background. The installable plugin is `extras/jetbrains/build/stag-theme-jetbrains-<version>.jar`
-  (not committed; the release workflow attaches it to the GitHub release), plus
+  (not committed; the release workflow attaches it to the GitHub release and uploads it to the
+  JetBrains Marketplace with the `JETBRAINS_MARKETPLACE_TOKEN` secret), plus
   `stag-theme-jetbrains.jar` without the version, which IntelliJ IDEA and WebStorm (Flatpak) on this
   laptop link to from their plugins folder: run `bun run build`, restart the IDE. The plugin icon
   is `scripts/jetbrains/pluginIcon.svg` (the logo). Key names are per language and differ in
@@ -196,7 +197,8 @@ grey→dark grey) and then applying the Stag choices above. From now on, edit th
   commit, merge to `main`, then push a tag: `git tag v0.1.1 && git push origin v0.1.1`.
   `.github/workflows/release.yml` checks the tag matches `package.json`, packages once and publishes:
   Marketplace via trusted publishing (`vsce publish --oidc`, workflow registered on the `antlercode`
-  publisher), Open VSX via the `OVSX_PAT` repo secret, and attaches the `.vsix` to a GitHub release.
+  publisher), Open VSX via the `OVSX_PAT` repo secret, the JetBrains Marketplace via the
+  `JETBRAINS_MARKETPLACE_TOKEN` secret, and attaches the `.vsix` and the `.jar` to a GitHub release.
   The Marketplace refuses an existing version number, so even a README-only change needs a bump.
   `extras/` is loaded from GitHub, so terminal/fish fixes only need a push to `main`, no release.
 - Pushing from this laptop: plain `git push` has no login; use

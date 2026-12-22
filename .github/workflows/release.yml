@@ -2,6 +2,7 @@
 #   git tag v0.1.1 && git push origin v0.1.1
 # VS Code Marketplace: trusted publishing (no token; this workflow is registered on the publisher).
 # Open VSX: the OVSX_PAT repository secret.
+# JetBrains Marketplace: the JETBRAINS_MARKETPLACE_TOKEN repository secret.
 name: Release
 
 on:
@@ -41,6 +42,18 @@ jobs:
       # Packaging ran `bun run build` (vscode:prepublish), which also builds the JetBrains plugin.
       - name: Check the JetBrains plugin was built
         run: test -s extras/jetbrains/build/stag-theme-jetbrains-${GITHUB_REF_NAME#v}.jar
+
+      # JetBrains Marketplace API (plugins.jetbrains.com/docs/marketplace/plugin-upload.html):
+      # a permanent token from "My Tokens", stored as the JETBRAINS_MARKETPLACE_TOKEN secret.
+      - name: Publish to the JetBrains Marketplace
+        env:
+          JETBRAINS_MARKETPLACE_TOKEN: ${{ secrets.JETBRAINS_MARKETPLACE_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --header "Authorization: Bearer $JETBRAINS_MARKETPLACE_TOKEN" \
+            -F xmlId=dev.antlercode.stag \
+            -F file=@extras/jetbrains/build/stag-theme-jetbrains-${GITHUB_REF_NAME#v}.jar \
+            https://plugins.jetbrains.com/api/updates/upload
 
       - name: GitHub release with the .vsix and the JetBrains plugin
         env:
