@@ -9,7 +9,7 @@ The single list of everything still to do. Tick a box when it's done, and move f
 
 ## Road to 1.0.0
 Once everything here is done, release 1.0.0.
-- [ ] Check the main languages by hand in Stag Dark, the same way TS/TSX, Go and CSS were checked
+- [x] 2026-12-20: Check the main languages by hand in Stag Dark, the same way TS/TSX, Go and CSS were checked
       (every token next to its neighbours, Gruvbox's mapping as reference). Snippets are in
       `~/projects/stag-snippets/` (outside this repo), one folder per language. Legacy languages
       (Perl, VB, COBOL, Fortran, Objective-C) are skipped on purpose.
