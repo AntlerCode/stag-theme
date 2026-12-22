@@ -526,9 +526,112 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 		MAKEFILE_VARIABLE: { fg: s.teal },
 		MAKEFILE_FUNCTION: { fg: s.gold },
 
+		// Keys found by comparing with Dracula, One Dark, Catppuccin and Gruvbox for JetBrains and
+		// with IntelliJ's own Darcula scheme (2026-12-22): the ones Stag did not set yet.
+		// Rust (RustRover, or the Rust plugin): fields purple, `self` blue, like VS Code.
+		"org.rust.FUNCTION": { fg: s.gold },
+		"org.rust.FUNCTION_CALL": { fg: s.gold },
+		"org.rust.METHOD": { fg: s.gold },
+		"org.rust.METHOD_CALL": { fg: s.gold },
+		"org.rust.ASSOC_FUNCTION": { fg: s.gold },
+		"org.rust.ASSOC_FUNCTION_CALL": { fg: s.gold },
+		"org.rust.ASSOC_TRAIT_FUNCTION": { fg: s.gold },
+		"org.rust.ASSOC_TRAIT_FUNCTION_CALL": { fg: s.gold },
+		"org.rust.TRAIT_METHOD": { fg: s.gold },
+		"org.rust.TRAIT_METHOD_CALL": { fg: s.gold },
+		"org.rust.MACRO": { fg: s.gold },
+		"org.rust.STRUCT": { fg: s.gold },
+		"org.rust.ENUM": { fg: s.gold },
+		"org.rust.TRAIT": { fg: s.gold },
+		"org.rust.TYPE_ALIAS": { fg: s.gold },
+		"org.rust.UNION": { fg: s.gold },
+		"org.rust.PRIMITIVE_TYPE": { fg: s.gold },
+		"org.rust.TYPE_PARAMETER": { fg: s.gold },
+		"org.rust.CRATE": { fg: s.gold },
+		"org.rust.MODULE": { fg: s.gold },
+		"org.rust.ENUM_VARIANT": { fg: s.orange },
+		"org.rust.CONSTANT": { fg: s.orange },
+		"org.rust.STATIC": { fg: s.orange },
+		"org.rust.MUT_STATIC": { fg: s.orange },
+		"org.rust.CONST_PARAMETER": { fg: s.orange },
+		"org.rust.LIFETIME": { fg: s.orange },
+		"org.rust.FIELD": { fg: s.purple },
+		"org.rust.PARAMETER": { fg: s.teal },
+		"org.rust.MUT_PARAMETER": { fg: s.teal },
+		"org.rust.VARIABLE": { fg: s.teal },
+		"org.rust.MUT_BINDING": { fg: s.teal },
+		"org.rust.SELF_PARAMETER": { fg: s.blue },
+		"org.rust.MUT_SELF_PARAMETER": { fg: s.blue },
+		"org.rust.SELF_EXPRESSION": { fg: s.blue },
+		"org.rust.ATTRIBUTE": { fg: s.teal },
+		"org.rust.FORMAT_SPECIFIER": { fg: s.blue },
+		"org.rust.FORMAT_PARAMETER": { fg: s.blue },
+		"org.rust.KEYWORD_UNSAFE": { fg: s.ember },
+		"org.rust.Q_OPERATOR": { fg: s.grey },
+		// Kotlin: the keys Darcula styles on its own (enum entries, `it`, mutable variables...).
+		KOTLIN_ENUM_ENTRY: { fg: s.orange },
+		KOTLIN_MUTABLE_VARIABLE: { fg: s.teal },
+		KOTLIN_CLOSURE_DEFAULT_PARAMETER: { fg: s.teal },
+		KOTLIN_BACKING_FIELD_VARIABLE: { fg: s.purple },
+		KOTLIN_DYNAMIC_PROPERTY_CALL: { fg: s.purple },
+		KOTLIN_PACKAGE_FUNCTION_CALL: { fg: s.gold },
+		KOTLIN_DYNAMIC_FUNCTION_CALL: { fg: s.gold },
+		KOTLIN_VARIABLE_AS_FUNCTION: { fg: s.gold },
+		KOTLIN_VARIABLE_AS_FUNCTION_LIKE: { fg: s.gold },
+		KOTLIN_FUNCTION_LITERAL_BRACES_AND_ARROW: { fg: s.grey },
+		// Java and Scala.
+		STATIC_METHOD_ATTRIBUTES: { fg: s.gold },
+		"Static method access": { fg: s.gold },
+		"Scala Type Alias": { fg: s.gold },
+		"Scala Type parameter": { fg: s.gold },
+		Class: { fg: s.gold },
+		JAVA_KEYWORD: { fg: s.ember },
+		// Dart.
+		DART_ENUM_CONSTANT: { fg: s.orange },
+		DART_LOCAL_FUNCTION_DECLARATION: { fg: s.gold },
+		DART_LOCAL_FUNCTION_REFERENCE: { fg: s.gold },
+		DART_TYPE_PARAMETER: { fg: s.gold },
+		// Go, Python, Swift, C/C++, TypeScript.
+		GO_KEYWORD: { fg: s.ember },
+		GO_BUILTIN_TYPE: { fg: s.gold },
+		"PY.KEYWORD": { fg: s.ember },
+		"PY.STRING": { fg: s.sand },
+		"PY.DOC_COMMENT": { fg: s.comment, font: "italic" },
+		SWIFT_EXTERNAL_PARAMETER: { fg: s.gold },
+		SWIFT_ATTRIBUTE_ARGUMENT: { fg: s.teal },
+		"OC.CPP_KEYWORD": { fg: s.ember },
+		OC_FORMAT_TOKEN: { fg: s.blue },
+		"OC.PROTOCOL_REFERENCE": { fg: s.gold },
+		"OC.MESSAGE_ARGUMENT": { fg: s.teal },
+		"OC.PROPERTY_ATTRIBUTE": { fg: s.ember },
+		"OC.CONDITIONALLY_NOT_COMPILED": { fg: s.comment },
+		"TS.MODULE_NAME": { fg: s.gold },
+		// Sass (indented syntax) and Less.
+		SASS_VARIABLE: { fg: s.teal },
+		SASS_MIXIN: { fg: s.gold },
+		SASS_DIRECTIVE: { fg: s.ember },
+		SASS_ATTRIBUTE: { fg: s.purple },
+		SASS_CONSTANT: { fg: s.orange },
+		SASS_RULE: { fg: s.gold },
+		SASS_COMMENT: { fg: s.comment, font: "italic" },
+		LESS_VARIABLE: { fg: s.teal },
+		// Markup and data.
+		XML_NS_PREFIX: { fg: s.green },
+		YAML_SCALAR_LIST: { fg: s.sand },
+		MARKDOWN_CODE_SPAN_MARKER: { fg: s.sand },
+		PHP_HEREDOC_CONTENT: { fg: s.sand },
+		PHP_ALIAS_REFERENCE: { fg: s.gold },
+		"ReSharper.FORMAT_STRING_ITEM": { fg: s.blue },
+		"ReSharper.STRING_ESCAPE_CHARACTER_2": { fg: s.blue },
+
 		// Shell, fish style: commands ember, variables teal.
 		"BASH.EXTERNAL_COMMAND": { fg: s.ember },
 		"BASH.INTERNAL_COMMAND": { fg: s.ember },
+		// Your own functions are commands too (fish style); heredoc markers read as part of the string.
+		"BASH.FUNCTION_CALL": { fg: s.ember },
+		"BASH.HERE_DOC_START": { fg: s.sand },
+		"BASH.HERE_DOC_END": { fg: s.sand },
+		"BASH.SHEBANG": { fg: s.comment, font: "italic" },
 		"BASH.FUNCTION_DEF_NAME": { fg: s.ember },
 		"BASH.VAR_USE": { fg: s.teal },
 		"BASH.VAR_DEF": { fg: s.teal },
@@ -640,6 +743,22 @@ function scheme(v: V, p: Awaited<ReturnType<typeof load>>) {
 	a.CONSOLE_DARKGRAY_OUTPUT = { fg: p.key("terminal.ansiBrightBlack") };
 	a.CONSOLE_GRAY_OUTPUT = { fg: p.key("terminal.ansiWhite") };
 	a.CONSOLE_WHITE_OUTPUT = { fg: p.key("terminal.ansiBrightWhite") };
+	// The new (block) terminal has its own copies of the ANSI keys; WHITE is white, not bright white.
+	for (const n of [
+		"Black",
+		"Red",
+		"Green",
+		"Yellow",
+		"Blue",
+		"Magenta",
+		"Cyan",
+		"White",
+	]) {
+		a[`BLOCK_TERMINAL_${n.toUpperCase()}`] = { fg: p.key(`terminal.ansi${n}`) };
+		a[`BLOCK_TERMINAL_${n.toUpperCase()}_BRIGHT`] = {
+			fg: p.key(`terminal.ansiBright${n}`),
+		};
+	}
 	// Rainbow Brackets plugin: the outermost level is COLOR0. Purple, green, orange, repeated.
 	for (const kind of ["ROUND", "SQUARE", "SQUIGGLY", "ANGLE"])
 		for (let i = 0; i < 10; i++)
