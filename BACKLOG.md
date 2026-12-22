@@ -76,9 +76,12 @@ Once everything here is done, release 1.0.0.
         and checkboxes at least 3:1 (folded code and field/checkbox borders fixed). A look by eye is
         still welcome.
   - [x] 2026-12-22: Plugin icon is the same Stag logo as on VS Code (`scripts/jetbrains/pluginIcon.svg`).
-  - [ ] Publish on the JetBrains Marketplace (vendor account `AntlerCode`, plugin id
-        `dev.antlercode.stag`, never change it), then upload screenshots of `TrailCard.tsx` taken in
-        WebStorm (not the VS Code pictures) on the plugin page.
+  - [x] 2026-12-22: 0.4.0 uploaded to the JetBrains Marketplace by Tibo; automatic checks passed,
+        waiting for JetBrains' review.
+  - [ ] After approval: add WebStorm screenshots, and publish from the release workflow (Marketplace
+        token as a GitHub secret).
+  - Marketplace: vendor account `AntlerCode`, plugin id `dev.antlercode.stag` (never change it). The
+    plugin page gets screenshots of `TrailCard.tsx` taken in WebStorm, not the VS Code pictures.
   - [x] 2026-12-20: Release workflow attaches `stag-theme-jetbrains-<version>.jar` to the GitHub release.
 
 ## Backlog
