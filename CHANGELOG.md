@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+- Stag for JetBrains IDEs (IntelliJ IDEA, WebStorm, GoLand, PyCharm, Rider...): all four versions in
+  one plugin on the JetBrains Marketplace, with the same colors for the editor and the UI. Bracket
+  colors by level come through the Rainbow Brackets plugin.
+- Every language in Stag's checklist has been checked by hand, in VS Code and in JetBrains.
+
 ## 0.4.0
 - Every main language checked: the same role gets the same color everywhere. Types are gold
   (`uint8_t`, `u32`, `[string]`, `List<Tine>`), keys purple in YAML and TOML (YAML keys were green), `this` and `self`

@@ -2,7 +2,7 @@
 <idea-plugin>
   <id>dev.antlercode.stag</id>
   <name>Stag Theme</name>
-  <version>0.4.0</version>
+  <version>1.0.0</version>
   <vendor url="https://antlercode.dev">AntlerCode</vendor>
   <description><![CDATA[
 <p>A calm, earthy theme that feels like a walk through a forested mountain range: warm golds,

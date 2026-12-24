@@ -122,6 +122,14 @@ With lazy.nvim:
 { "AntlerCode/stag.nvim", lazy = false, priority = 1000, config = function() vim.cmd.colorscheme("stag") end }
 ```
 
+## Stag in JetBrains IDEs
+
+All four versions are available for IntelliJ IDEA, WebStorm, GoLand, PyCharm, Rider and the other
+JetBrains IDEs as [Stag Theme on the JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37621-stag-theme).
+Install it from **Settings → Plugins → Marketplace** (search for "Stag Theme"), then pick a version
+under **Settings → Appearance & Behavior → Appearance → Theme**. For the purple, green and orange
+brackets, also install the Rainbow Brackets plugin.
+
 ## Tips
 
 - **Turn the bracket guide line off:** set `editor.guides.bracketPairs` to `false` in your settings.
