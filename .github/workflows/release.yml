@@ -32,16 +32,18 @@ jobs:
         run: bunx @vscode/vsce package --skip-license --out stag-theme-${GITHUB_REF_NAME#v}.vsix
 
       - name: Publish to the VS Code Marketplace
-        run: bunx @vscode/vsce publish --oidc --packagePath stag-theme-${GITHUB_REF_NAME#v}.vsix
+        run: bunx @vscode/vsce publish --oidc --skip-duplicate --packagePath stag-theme-${GITHUB_REF_NAME#v}.vsix
 
       - name: Publish to Open VSX
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: bunx ovsx publish stag-theme-${GITHUB_REF_NAME#v}.vsix
+        run: bunx ovsx publish --skip-duplicate stag-theme-${GITHUB_REF_NAME#v}.vsix
 
-      # Packaging ran `bun run build` (vscode:prepublish), which also builds the JetBrains plugin.
-      - name: Check the JetBrains plugin was built
-        run: test -s extras/jetbrains/build/stag-theme-jetbrains-${GITHUB_REF_NAME#v}.jar
+      # Packaging only runs build-variants.ts (vscode:prepublish), so build the jar here.
+      - name: Build the JetBrains plugin
+        run: |
+          bun scripts/build-jetbrains.ts
+          test -s extras/jetbrains/build/stag-theme-jetbrains-${GITHUB_REF_NAME#v}.jar
 
       - name: GitHub release with the .vsix and the JetBrains plugin
         env:
